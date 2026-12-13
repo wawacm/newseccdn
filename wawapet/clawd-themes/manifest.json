@@ -1,0 +1,1078 @@
+{
+  "version": 1,
+  "baseUrl": "https://newcdnjs.wawacm.com/wawapet/clawd-themes",
+  "totalFiles": 208,
+  "totalBytes": 285669576,
+  "skins": {
+    "cream-cat-3d": {
+      "totalFiles": 57,
+      "totalBytes": 77760368,
+      "files": [
+        {
+          "rel": "cream-cat-3d/assets/kitten.glb",
+          "size": 34495952,
+          "sha256": "a67b65252491bb6cb595565e849f9fd2ef5d9350e8e37cf4ec851aa4774ed8bb"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Groom.webp",
+          "size": 1100936,
+          "sha256": "c221ff4ad196ac90fccf7930b4e46c057fea7293d31cf4e49f1f29f2a4cfb475"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Lift.webp",
+          "size": 1153306,
+          "sha256": "4d44091b4f42a34916baf0915478a17a8f973c4ced267117a2143c0a295231d1"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/ReachCheek.webp",
+          "size": 649136,
+          "sha256": "8ed21f41a92e111714126a41ebdd21ff32aa6e7de481a5c2836a48a0b8291c41"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/ReachChest.webp",
+          "size": 618428,
+          "sha256": "52d66fe6c7cc38b1faeeac94818aaa4a88fe229abab45ea7e91afae07c3320d6"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/ReachFlank.webp",
+          "size": 603048,
+          "sha256": "a442aecfd211850f4258f3bbe044ebdd86a2468d820d6a0bae9eac96addd9d81"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Knead.webp",
+          "size": 585970,
+          "sha256": "fcf68cb1fad322f1b6deaaf068fe10866d15e70de3c7883e750b6d0239e01d35"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Rub.webp",
+          "size": 513746,
+          "sha256": "57c917eb943fad1312d37ddbe3878ae07437b2f2764a4707d1b166ab870ae7c0"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Walk.webp",
+          "size": 228538,
+          "sha256": "ba91e560542a500dc6c62b7ece426f64fbf4e79427b6bf3ad78e8408fc2853b3"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/WalkInLeft.webp",
+          "size": 777998,
+          "sha256": "3793bf57d2390741c333b41c3ce07584897c4153831a3d72b880ed71d8fc6a94"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/WalkInRight.webp",
+          "size": 1195856,
+          "sha256": "00b15f2716b46ebd14a68818dbf6e31278b767270239a628d07e3f5d939277a3"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/WalkLeft.webp",
+          "size": 224346,
+          "sha256": "b0ef75a18b1b7f7a980e063cd49254fc06590cc2805c30f1e9d4532618deac3e"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/WalkOutLeft.webp",
+          "size": 882588,
+          "sha256": "1d066e64c411ff43f42b4ffe91aee1fca3a806063b0fca18a130327f8f0efa98"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/WalkOutRight.webp",
+          "size": 926376,
+          "sha256": "2230daece71380b90fcf16b3a6d88c432e9088fa66b5c3b58f7d634b07422178"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/WalkRight.webp",
+          "size": 205592,
+          "sha256": "c107a9036e5ec4d0d79823bf730e51f0415f7d164c7d25266c8f971c78c89e1a"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/BathRelax.webp",
+          "size": 995670,
+          "sha256": "fea71ede8458517b7398e26639eae4abc562febada9e5a2adb9c82e592bd08b8"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Boop.webp",
+          "size": 532440,
+          "sha256": "0d31d116e58f3e3ff5249e4b9641a41e99df6c07dfbee86e700994db1d25221c"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/BubblePuff.webp",
+          "size": 962966,
+          "sha256": "c39febb8b208c011f1beb06f0732d38363f3dbd1db9bb99e4971a84f4c5d29d3"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Carry.webp",
+          "size": 594248,
+          "sha256": "21059881a8474b30b8795756bc19b38fdfc80f2379d2865ce63aed0a35058991"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/ClimbLeft.webp",
+          "size": 231224,
+          "sha256": "027149131c1eb55005f47229f51612b428fed92047393c8d1c33c358e57134ff"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/ClimbRight.webp",
+          "size": 240908,
+          "sha256": "cd6a4983f52971bb4e5fe01f4636fb9e35ce60b95409f95cb01e412a228f8f09"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Descend.webp",
+          "size": 165348,
+          "sha256": "01325e6b964d4421e9f85de15f46cbb6ea61197296fc12b8ef7458e26daa100e"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Dinner.webp",
+          "size": 753264,
+          "sha256": "d25b1afeac1a389d29b8e3f6c271159936a1897c48f2985c81a8c79542e616fc"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Drink.webp",
+          "size": 1038554,
+          "sha256": "258af8a1ef49eae1dee1edcc53d72a4920cf083e0424670c09ecc26a95e6695d"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/EarWash.webp",
+          "size": 1251450,
+          "sha256": "e787d682301164aa12d7c6e13c0465171f8447261e9e3d7de8f3ce6b37afd312"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Eat.webp",
+          "size": 1223662,
+          "sha256": "b462950af590b9dbcb2048c3aaa192d858e557607e1134afd8bcd181b6919748"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Edge.webp",
+          "size": 884422,
+          "sha256": "6319ed8cfc81e9c8c7d23fc79f681bbf886f7fa1aeec3c246bb47bdc101f9b78"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/EdgeLeft.webp",
+          "size": 1139314,
+          "sha256": "c62e40d948421169acef30c6e6d27d3c47612eb00c82d1a236250c9cf6c30afd"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/EdgeLoaf.webp",
+          "size": 407868,
+          "sha256": "bfdcd897d99a290321c5eb25e8782df40c39d77bd0919116b8545c923cbd1d4b"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/EdgeRest.webp",
+          "size": 167218,
+          "sha256": "be601c41020d84a583ef722d78a8b6baaeb7bccc3fe73354925df8998b709952"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/EdgeRight.webp",
+          "size": 1178570,
+          "sha256": "5f7ead5ab2f5d98f936f2dae1ab1eaf15d42980187361c1ec3efb09acb3eacb9"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/GentleRelease.webp",
+          "size": 1071938,
+          "sha256": "a9d129df9c5224f78aee78516c3526eaa30361b63d95d16c1e08ba7c10f59b7b"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Jump.webp",
+          "size": 1238140,
+          "sha256": "19ec71c9a94756259a4fc8cece2fae94878d7d254b8c2801662a2bcca24e6dd5"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/LieDown.webp",
+          "size": 617044,
+          "sha256": "4408837f0bdc61a0f1dce3c2a24cd27f65ea07c7e2433a0b494fd452cde1508a"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/LoafNap.webp",
+          "size": 576124,
+          "sha256": "bdc56dd5695af553d60b63560aecc13354cfe8dc34b097310b2730a94db88070"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/LoafTurn.webp",
+          "size": 1049456,
+          "sha256": "1a2637115dbdc674e055d490f119747ed449d5ea82479a1391c9c5f4662c1728"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/LookUp.webp",
+          "size": 1120650,
+          "sha256": "bd755a38568a91ebf4e33f984b67f3209cedd5eb423d1731cbfe07bedebe7239"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/MoleTap.webp",
+          "size": 688886,
+          "sha256": "e41eeacbc0494a0a25ca047618ca0a925c78908da2cbac54e8c0e3782884eb11"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Mount.webp",
+          "size": 397852,
+          "sha256": "dd7f6be57f7b2bb292af91262d48b2e19ba04e79020056f55e3427d58c2dec49"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/MountRight.webp",
+          "size": 400782,
+          "sha256": "02a9f369ccc01a9c12b3e536e7a87072d25cf2bab1233b897d2f7082347d3b56"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/PawPat.webp",
+          "size": 1276564,
+          "sha256": "34f3813e1ddc84ae3412f386ad4bc385fe5300c955a422d536f370a3cb498d6b"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Peek.webp",
+          "size": 1180626,
+          "sha256": "793d4691dda65df972c6dafce35df3b83973572d9ab35972843fd2d3eca7434c"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/PivotLeft.webp",
+          "size": 791538,
+          "sha256": "4bb1b8bb430ca5fb798fba4bce2805152e48f5ccd4d2dd5e37ac070161182fa0"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/PivotRight.webp",
+          "size": 798328,
+          "sha256": "66b3604a4186c7bca2b62ec011e3b1c261cd9afb57b314f05c7e9ccd9ee1b76a"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Pounce.webp",
+          "size": 968904,
+          "sha256": "dac966a1e1bbea0b0d25e186a6df9f060eff17909b29ab0ff2886a05bd2461f5"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Rise.webp",
+          "size": 603518,
+          "sha256": "644a78198e2242a53c0f74e27d55b1bcd1c1f79b3bcc307e8e5c114cc1ba3515"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Roll.webp",
+          "size": 1144184,
+          "sha256": "e61cecac8a0cac9726ae7211c3b269dedcc79fdd1f2eb8687f6c3adc67c26d73"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Settle.webp",
+          "size": 663940,
+          "sha256": "bdb97d9aa16fe95e6bb177aac63e68ce5a8712af9763d10d60a0465dd20ba71d"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Sneeze.webp",
+          "size": 657044,
+          "sha256": "49268e7b804f7665a8c46c2f3607ebdb23fe32c98842de99967c1a2bfc84a5e4"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/SoftHop.webp",
+          "size": 1355290,
+          "sha256": "daa364d34e912048bb0edb8d88c9c45f18e606e5a3423901fd25bd82322b51b8"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Stretch.webp",
+          "size": 718700,
+          "sha256": "4b03cdd424c8b0634190524bce2e1a41fd08ff58deca6c40d716f39165091d7f"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/TailPlay.webp",
+          "size": 1399458,
+          "sha256": "6d2329be376ffdbafe0783ceb1be6de2346670d411004a70eef8e6e64e9dd948"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Turn.webp",
+          "size": 490376,
+          "sha256": "f4f92b7883010a3dec6079383b1f77eb53f3d91acc51309d113af99bb3f70ce4"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/WallMountLeft.webp",
+          "size": 477486,
+          "sha256": "7f3535cf4f277376e6047377ad91fdca56021c8c92800eca98cfe086df0164b9"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/WallMountRight.webp",
+          "size": 526044,
+          "sha256": "f50759a5cfd81aef081bf8671cd49eb634db1ffa7e4516d108d23492fd375857"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Yarn.webp",
+          "size": 1014282,
+          "sha256": "36236cbbb0a8a329728a41a1c8d33353e4f7231a3f7efd030b81d475dbcea0de"
+        },
+        {
+          "rel": "cream-cat-3d/assets/flow/Yawn.webp",
+          "size": 604272,
+          "sha256": "ea5df5aed6603454798eafcd9c60b071ca4840c016dc960bbfbe49f43fa1ff2a"
+        }
+      ]
+    },
+    "openpets-doraemon": {
+      "totalFiles": 50,
+      "totalBytes": 84562284,
+      "files": [
+        {
+          "rel": "openpets-doraemon/assets/flow/blink-0.webp",
+          "size": 88940,
+          "sha256": "ab83f6be138c9160c7d682cd66ad361ad88eebb0d2955116475251a35bd7a4b9"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/bubbles-0.webp",
+          "size": 2350314,
+          "sha256": "64b1a4ad6fd7d3b09bc26b0b51785b05040338351b9996df84e503c97ec30eed"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/bubbles-1.webp",
+          "size": 2437446,
+          "sha256": "509ee511ca492ba373dd65a1435959653408e9323505b07eeb5f13ec343fcf9b"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/idle-smile-0.webp",
+          "size": 362058,
+          "sha256": "145e5d8821da1272dcd2dbb1bf2f23788d55ceef103f490ff3b4a14acdd2af06"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/wave-0.webp",
+          "size": 1914842,
+          "sha256": "7041a1b061d4e4ce66196b05425aa9cfa80885122ef64d512c5ee690bd365f6b"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/eat-0.webp",
+          "size": 2463962,
+          "sha256": "553b5ab8e33d8ff0496f59b7a5abb0e3777d4208278632181d3b4f190f52dc71"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/eat-1.webp",
+          "size": 1853886,
+          "sha256": "90c19c7ac292e395c598b8d865e8819a11b8223ec7481c128306fad80a1a2f47"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/hop-0.webp",
+          "size": 2551384,
+          "sha256": "0bbc7701f77f59ce5050d64274fbc60759ef916759a7557efca79d51d217a271"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/hop-1.webp",
+          "size": 292600,
+          "sha256": "160cd546f95e6de8eb37bb09f0d6bb2f9ba7605f2248740d1a817f98317fe5e0"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/nap-0.webp",
+          "size": 2494848,
+          "sha256": "f9bda73bebe7f2085b28a5d35d190e9b2ef229bd30663514c33f752ba6e10bbc"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/nap-1.webp",
+          "size": 2488108,
+          "sha256": "a9018bfad87f28bc8d87d22b9a5020c21d8e39b11afe0401e0055854973021d6"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/nap-2.webp",
+          "size": 94228,
+          "sha256": "284b92b76c3d36d0ba1f0e2663e9cd06d612a2658534e50781a9d50b4589bf1a"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/signature-0.webp",
+          "size": 2053246,
+          "sha256": "b51e2965f3feaf6064768c05a02aff12af394e73e620aa98a763ba5dc7c8c4de"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/belly-wink-0.webp",
+          "size": 2666298,
+          "sha256": "7163e70d16e64195c2f555eb60bdfef3ad87f34e25cf1546de24216907736e23"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/belly-wink-1.webp",
+          "size": 431420,
+          "sha256": "4a215825a5361e7e93987543c8f29b177d0e463b5aaf132a21a850ce3492e2f7"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/cap-0.webp",
+          "size": 2403756,
+          "sha256": "88af4fcc85678bf0276548b70c95586d21d9c2bd607e7ee9215b6d5bc3a0b3dc"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/cap-1.webp",
+          "size": 2486520,
+          "sha256": "6a8ffa37bb48d87872beccc351afa8b2b4dd4e48e55bad92155c0471eeccb656"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/cap-2.webp",
+          "size": 364912,
+          "sha256": "b1dd1e3a820aad08715242526c3860a7fcda20f838ebff58ffcc5dabf357ba35"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/carry-0.webp",
+          "size": 999576,
+          "sha256": "0013afec93c7e96408a0df9fafb096d28e70d811b38b58c8d2eb927fdb339621"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/hover-0.webp",
+          "size": 1263064,
+          "sha256": "5cfafcba08be866a96dd540742ea199433a6e8a709b2f6f0175dcf095d1c0748"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/look-left-0.webp",
+          "size": 934128,
+          "sha256": "7afe67b17aa612e31f5a7114a1b3ce7fc7e4dac7f037a8ecf9fef0885411398a"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/look-right-0.webp",
+          "size": 950860,
+          "sha256": "54fec38abe401a392bbd60b00934284420c00f16b8f8daa0f17d16792e7f601d"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/pout-0.webp",
+          "size": 2026050,
+          "sha256": "b30c66553ab4a9aab58ad5fa4b99249e7b307671d1e261bf4905c9762c5b90e0"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-doze-left-0.webp",
+          "size": 2420442,
+          "sha256": "c834fd2ebcaacead4ecbe436bb46df9f306e634aa3af531307c42d710da317fd"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-doze-left-1.webp",
+          "size": 2191376,
+          "sha256": "4b9f54519e1b96e6cdcb72ece6add9919c293ea8db4424f8a73fe6fe84c5ecc9"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-doze-left-2.webp",
+          "size": 2128420,
+          "sha256": "0bfd6e0992970c7f6446f078415ad049a02027036548f3675974e1b240376f0c"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-doze-left-3.webp",
+          "size": 1870552,
+          "sha256": "3a0410eb0552222197e2a4588e2ab0238298d778f231e6ef4e72cd9b6e257e31"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-doze-left-4.webp",
+          "size": 187548,
+          "sha256": "6164a4338e7937104aa989495630cd4a1a01197901c37a2066a16bad0aff2024"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-doze-right-0.webp",
+          "size": 2427094,
+          "sha256": "d54da6bc06794c78b33858b6b6d4fa67293d440f7bf76f366055ffdee210122b"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-doze-right-1.webp",
+          "size": 2199850,
+          "sha256": "247856ad2397363ebef2f1d9c505da02409fe2a6852f6ab22d9c54919313e571"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-doze-right-2.webp",
+          "size": 2112030,
+          "sha256": "0ecef5d2617303a16514a88763c204fe294ef8e9ad4b95c029b55f1db83b43e6"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-doze-right-3.webp",
+          "size": 1826076,
+          "sha256": "76a323b10088b033d43ebf5e232958486e223b1bf59ebdb4dea782208bba8f05"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-doze-right-4.webp",
+          "size": 187682,
+          "sha256": "724acc1771c20ce463b4fd6d6eceb0a494a0b001ccc4b7be69c8692fe20ee6c0"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-turn-left-0.webp",
+          "size": 2420442,
+          "sha256": "c834fd2ebcaacead4ecbe436bb46df9f306e634aa3af531307c42d710da317fd"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-turn-left-1.webp",
+          "size": 2175202,
+          "sha256": "e56f3f7a42094cbba77292a6faf71a69dc19c4735dd377c5eba21818affdf9e5"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-turn-left-2.webp",
+          "size": 2326484,
+          "sha256": "87d693878f8ee68d9412e834cab6300d4122750e1579a2509ca91a01b909926f"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-turn-left-3.webp",
+          "size": 2323296,
+          "sha256": "e369a2ae3d4ac0bd2f28d90676108f6138e054c4ead60f07261b90a22ae0fb9a"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-turn-left-4.webp",
+          "size": 329690,
+          "sha256": "59a8369f17c0879ef10adbeb259001d31c6052970e53cba32d79bc86a7e5faa6"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-turn-right-0.webp",
+          "size": 2427094,
+          "sha256": "d54da6bc06794c78b33858b6b6d4fa67293d440f7bf76f366055ffdee210122b"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-turn-right-1.webp",
+          "size": 2190152,
+          "sha256": "f66c20a764dd2e203d963bed64b40550e2918ed436896c91bf9ccebdb3e18ecd"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-turn-right-2.webp",
+          "size": 2318670,
+          "sha256": "ca95285d663da8887a9d3a09ce6ab28def9e4f978fe8ae6e3b5f0e22768eefc2"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-turn-right-3.webp",
+          "size": 2318334,
+          "sha256": "6da663157f398bc83825cbf5525b33104fbe9bd346ef3282a47d946283747721"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/roam-turn-right-4.webp",
+          "size": 330318,
+          "sha256": "d364030994bd8569941cc516f023d5908f7b79d15eb7fd9f0f7fa0e26c7dac5a"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/smirk-0.webp",
+          "size": 1790746,
+          "sha256": "309384eb7b477ec372af671046399a7bc5d9689db6542b0739588c2325fd9726"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/walk-left-0.webp",
+          "size": 2420442,
+          "sha256": "c834fd2ebcaacead4ecbe436bb46df9f306e634aa3af531307c42d710da317fd"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/walk-left-1.webp",
+          "size": 2320898,
+          "sha256": "d5f65873e4d70925327517ce7f32427dbee7850c57490fc5f6ff63f34359d4e5"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/walk-left-2.webp",
+          "size": 302034,
+          "sha256": "94b63670082f2c2e94025c5e7db01b2a2695908da4f9a5b86796ebe6b641346c"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/walk-right-0.webp",
+          "size": 2427094,
+          "sha256": "d54da6bc06794c78b33858b6b6d4fa67293d440f7bf76f366055ffdee210122b"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/walk-right-1.webp",
+          "size": 2317556,
+          "sha256": "92f67ec5f1d0d83057b36d0f1f05c31e2427b8e13fbca30dfd19cac59eb2a3e4"
+        },
+        {
+          "rel": "openpets-doraemon/assets/flow/walk-right-2.webp",
+          "size": 300316,
+          "sha256": "20b477bab8c92a15500e79d8bedf617187308aec8fb86314ee8711fb8c5a7e68"
+        }
+      ]
+    },
+    "chiikawa-chiikawa": {
+      "totalFiles": 33,
+      "totalBytes": 35912318,
+      "files": [
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/blink-0.webp",
+          "size": 41890,
+          "sha256": "864790988e1204f48d98f611cccd741d11a1e32d9cca6dd70255938b2c94e33e"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/draw-0.webp",
+          "size": 1458350,
+          "sha256": "8b49d61551226aad620d5dc44afb579b692275cf088fda6c44bfe4baf4a2eb4e"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/draw-1.webp",
+          "size": 1386598,
+          "sha256": "7bc2995d3a5e2f7c7e7aed2a7f71e669cffb84a2696b5ed42d310f1e6caa4609"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/hover-0.webp",
+          "size": 690102,
+          "sha256": "d8036e9af50d01176dafe9fc4a03163602ff655739a4eb63cd5b299a5a35a9fa"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/signature-0.webp",
+          "size": 1260802,
+          "sha256": "927e9f4acd41dc3cf02abcbf46023106e4ba37c97f3013a7b3095887f223f966"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/signature-1.webp",
+          "size": 260978,
+          "sha256": "9998a0ef15a338b9ebfdc0e04440e2a3aa109d975599272d8b78fe02f336238f"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/eat-0.webp",
+          "size": 1647948,
+          "sha256": "95787b05deb7c7e35d3ab4c3a2324efe469ae5087fb3281f248f23f2536d7fe8"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/eat-1.webp",
+          "size": 1071544,
+          "sha256": "58b4bcb104699ce42c139cc6f66ac7646867624fd691cd4c613e04a159062682"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/hop-0.webp",
+          "size": 1350428,
+          "sha256": "b9d552e1cac1ef722b9e830b50082a23ef348e544bbfaad9e105454114eb9393"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/nap-0.webp",
+          "size": 1555488,
+          "sha256": "a2d176069a3f16a7959cc6563fe010bc028b9665ec8254ad5f57edbdd458a6b2"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/nap-1.webp",
+          "size": 329072,
+          "sha256": "67f2778a7fa19f3753be4dffd46f143b944e9af413523b358959cedf5b54ffd9"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/seat-turn-0.webp",
+          "size": 1352756,
+          "sha256": "084939160c5d5cd599b8e76362151a845dbb5b5e0d01b2b18d45b363a4ef9765"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/seat-turn-1.webp",
+          "size": 1091804,
+          "sha256": "b42e7399d2a90e1b0c6795cdebb048ed42c833f5f93ccbf8a25c1a99b7c81bc1"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/rig.webp",
+          "size": 1645462,
+          "sha256": "965278f79ff8428d55bd811b4fe07a5757a1487c63fee11e255b59a3092b1d55"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/bow-0.webp",
+          "size": 459214,
+          "sha256": "aa2243500665b91f1a6f1c6014cdd3229f06f3928cd02db323b4f57bdc0b2cf5"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/carry-0.webp",
+          "size": 671706,
+          "sha256": "72092bfc9b6b271416018808b12dcd97ab5a7129acec03c603f79674eec3defe"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/edge-left-0.webp",
+          "size": 1330582,
+          "sha256": "885b0fabc72ce8972b0027c28c2a58e8a7d8d4dda37465009e7c10c30c2764b9"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/edge-left-1.webp",
+          "size": 847710,
+          "sha256": "27420cebff35249069ecd8f13e1a5d9799dbfa57b1e9cf570bf2fc1792c8cf92"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/edge-right-0.webp",
+          "size": 1320294,
+          "sha256": "64c688bcced93c7bb5655ca695bea560a99390e3229a57937f32bd56d4187316"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/edge-right-1.webp",
+          "size": 820266,
+          "sha256": "9a71633f72bf3fadab0231ed84484ebd03029919793ce751da90f36a6ec35c36"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/groom-0.webp",
+          "size": 624786,
+          "sha256": "a61c68938424616e9e2816ba424274d6be344fd41bf29718a1d8dd7138e7ec64"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/look-back-0.webp",
+          "size": 1012718,
+          "sha256": "cbf695dd9b66590e91c7c6f9468245d12138d2ea1f72d1e5685c51173f2ec4aa"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/rope-0.webp",
+          "size": 2032014,
+          "sha256": "b0c5748fd59cf22af554e03d699fa1a05930f9faa9b1d28c9209d12951d0855f"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/rope-1.webp",
+          "size": 1239250,
+          "sha256": "4c9a4ac25c308c7bb6b99b4d63b3b7fb2e868700fbe34aa69d9a43b523dab6a0"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/stretch-0.webp",
+          "size": 1003178,
+          "sha256": "7002ea380e0cee437a2756921c9970ecea25cc02d8af293c5e3e5ed2ead7e93a"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/walk-left-0.webp",
+          "size": 1417394,
+          "sha256": "fa8068426ffc27163936892e53f0c4a6105ef0b2bf6980b2591b2deaa2ed6d77"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/walk-left-1.webp",
+          "size": 1503728,
+          "sha256": "cdd3ab31975101a8665c955e34eb9c8150a1e1d4341be2ed030c0bd07bc40987"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/walk-left-2.webp",
+          "size": 1392834,
+          "sha256": "1d353f55f1bdd42da2d34dc42d78d5ef53794444e765bc474a314c092946cdc0"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/walk-left-3.webp",
+          "size": 387918,
+          "sha256": "6933c7a8c8af6db8e717a668c9afa6b54b3c8cab9cff9043768ce0be50b86d8f"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/walk-right-0.webp",
+          "size": 1408310,
+          "sha256": "02974658fcabd5f4da9c0511512f9a653ddd4e258bdcb6223379a230d2e6fa3c"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/walk-right-1.webp",
+          "size": 1487498,
+          "sha256": "c8824a202720b0c8178bf44e71722ed89f1cad4f023c29d25e64caacc329940a"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/walk-right-2.webp",
+          "size": 1398354,
+          "sha256": "d43cdc4460136c2405f76bcf1be56225ed43323cf790823a517e90f4da00eca8"
+        },
+        {
+          "rel": "chiikawa-chiikawa/assets/flow/walk-right-3.webp",
+          "size": 411342,
+          "sha256": "bc303c8ddda80af66ab23fee3510d5fca55a7f5ffb02c1effa44d51c31e27eec"
+        }
+      ]
+    },
+    "chiikawa-hachiware": {
+      "totalFiles": 34,
+      "totalBytes": 41523270,
+      "files": [
+        {
+          "rel": "chiikawa-hachiware/assets/flow/blink-0.webp",
+          "size": 48402,
+          "sha256": "34d0a3356a3810905531efd48970099829d87b08325afe5466864928abd4c20f"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/draw-0.webp",
+          "size": 1683824,
+          "sha256": "445695f5b763bc515614126762310eb8c31084df248d4eb4a3deb4af9c52a2ef"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/draw-1.webp",
+          "size": 1637462,
+          "sha256": "71da5247adaf6c6cd5bb517400c9353ddcfc7bd58f366aaad25f739da2e347af"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/draw-2.webp",
+          "size": 203166,
+          "sha256": "70eb540ce6fe25d74210ec56fa5bef492cce9836403b3274dfd51637006d4044"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/hover-0.webp",
+          "size": 793642,
+          "sha256": "5582d41087264d9b155e589612fbd3160c73b07b854092646cb0858d5a92e73a"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/signature-0.webp",
+          "size": 1707138,
+          "sha256": "7e9bc8013756875760d624d6d0a53e46142bc4b8cc8d29e230ec3a3145387532"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/signature-1.webp",
+          "size": 310180,
+          "sha256": "782ce12929b75fae1f0900d854e05fd7c0f85b14c57d740e61726226f864fb6b"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/eat-0.webp",
+          "size": 1820468,
+          "sha256": "c911f09ba7410ff9b94489145af6e7880802f17670c5449c596fdd33f2a04092"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/eat-1.webp",
+          "size": 1185974,
+          "sha256": "be749d35be792e600d165b816d21dd64fd27d0a05de2e67eb6a015dc3e839583"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/hop-0.webp",
+          "size": 1506860,
+          "sha256": "a22404dad4aac66dec9901344af64b63a2a135a3ecef5159e96c85f2fb3848a2"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/nap-0.webp",
+          "size": 1722366,
+          "sha256": "7ab2747f9731c3cf0e27890a4257cb3faf0a1be615cc79877aa5ee38d68b5427"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/nap-1.webp",
+          "size": 370986,
+          "sha256": "30c45e74108cba28af89681a0285e6d5a8287effba3fc500ca002f3ca148464e"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/seat-turn-0.webp",
+          "size": 1563102,
+          "sha256": "3ed18267ee929ebb9e817d0bc6ab42e0edb88d8a85123acf1b5897773f3d1556"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/seat-turn-1.webp",
+          "size": 1290276,
+          "sha256": "967484b12dc464258245b45fbd8e773191245b58b2ef4d4111b9a7011279aee8"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/rig.webp",
+          "size": 1691100,
+          "sha256": "2490f2f7541d4bc19eade375b2a9fd98c4ae978771db12f5851f821ceb3912c9"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/bow-0.webp",
+          "size": 546202,
+          "sha256": "459b8b1919363b60defdf072521d97fa38bf885bf1a2e0b547fb2f86fd3187b1"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/carry-0.webp",
+          "size": 754006,
+          "sha256": "4ad0b4b5c23bae856cd734b7d380e60b180c1e0ab8c96b873a275788c3f48813"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/edge-left-0.webp",
+          "size": 1462240,
+          "sha256": "828b591577ee60934303a1bb774ae271c36a449f60bab6d25bc56632df5e248f"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/edge-left-1.webp",
+          "size": 926918,
+          "sha256": "48129c5ba87014735495184eeb28cfd841df887361ce23bfcf5bbc2146c9f3ec"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/edge-right-0.webp",
+          "size": 1482058,
+          "sha256": "36d6cd7efd2ebedb7d2d4edf21fadc39dc1bbe1c7bb0c18fbc6b8cc4e6c14c1d"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/edge-right-1.webp",
+          "size": 948404,
+          "sha256": "ef8ee135eab28b5f6e168f27c6aeac3af48961a6338cf8920a7d0f344a6c826b"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/groom-0.webp",
+          "size": 1111958,
+          "sha256": "eb26062a03ae3e421611c170034a5776c773f385b88c5ad6c1219c49a31a0a42"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/look-back-0.webp",
+          "size": 1237308,
+          "sha256": "201dd3450f2d5adf3b89b58ca60f426fec858f1284563c41acf197f41c6cf7c7"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/rope-0.webp",
+          "size": 2206736,
+          "sha256": "ec73fcfeead7fce20c348e27e7df158431e03dd6f841c6cf48f2da7cebc05c7c"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/rope-1.webp",
+          "size": 1370166,
+          "sha256": "d3d7dd2990050e15fbf96dd1d7c7081fb1dc1f6d2922325f78de584918b68237"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/stretch-0.webp",
+          "size": 1072246,
+          "sha256": "ba922f4a4981109a9048137760c9b24715e9252ef4f0a639194545249534a44d"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/walk-left-0.webp",
+          "size": 1575338,
+          "sha256": "bc72e52cf0e9121648364e846574f65b359029e2f0a8c8b99ef8ea349afae9a3"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/walk-left-1.webp",
+          "size": 1656470,
+          "sha256": "9d41771235379f404506c208501eeefb1b1c7b6bcb68e31a066b9db79840e053"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/walk-left-2.webp",
+          "size": 1527036,
+          "sha256": "6a6b3c9ca8957ad0951b7b7aff8a3982a05a3e79096d3de6ce87dfa8f512b63b"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/walk-left-3.webp",
+          "size": 671324,
+          "sha256": "2db8631a9a8aaeb94c7825227f9f2687a98f49c71dc69a2fde522790018ad3a5"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/walk-right-0.webp",
+          "size": 1592984,
+          "sha256": "745bacf95b67420c1a6aca7e737f6537755b3009f8c387267e7833e9f0d055ad"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/walk-right-1.webp",
+          "size": 1676910,
+          "sha256": "225c66d6e69ab098a144b09c71c85bd730a8c443601892b4e12904c6327695ac"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/walk-right-2.webp",
+          "size": 1520272,
+          "sha256": "1b3a9013728969dee88d1dfef2892a3ea373ba205916781dc395ae2b47825d08"
+        },
+        {
+          "rel": "chiikawa-hachiware/assets/flow/walk-right-3.webp",
+          "size": 649748,
+          "sha256": "e8f751dcaaa54cd9b463914238b2f29449eec40597314980ee704e3d977653ab"
+        }
+      ]
+    },
+    "chiikawa-usagi": {
+      "totalFiles": 34,
+      "totalBytes": 45911336,
+      "files": [
+        {
+          "rel": "chiikawa-usagi/assets/flow/blink-0.webp",
+          "size": 60072,
+          "sha256": "c912557868b0a2de3a50da0b0d121be6d0dd073e6a323e94f0c22867f9a56e4b"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/draw-0.webp",
+          "size": 1781428,
+          "sha256": "de12f436804c663f7ff32ab8b6e7d752ff4f2ed33b13441f0b86e45327a49212"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/draw-1.webp",
+          "size": 1740330,
+          "sha256": "911d5c9f8001a397d3e7a98680288787ce021ce858bf81ef68520fd22069ca88"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/draw-2.webp",
+          "size": 226544,
+          "sha256": "5e8d66c54d8490da95aabfad223854618f7b853460f755f550dde16ad0e9beb3"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/hover-0.webp",
+          "size": 897112,
+          "sha256": "e9145eb766ea984972a3d028c0a286471aa16cd584ce258de8b2338d85b05e85"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/signature-0.webp",
+          "size": 1887362,
+          "sha256": "3bf366f04228d569b7f3e4cc41f7ac1c4a8934ba426236a3ab0cc34e366bfddf"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/signature-1.webp",
+          "size": 1179302,
+          "sha256": "4f6e1320f2f11ef6f126c2414c6f431b4e7dd82b7afd1748e5563084200bcfae"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/eat-0.webp",
+          "size": 2131880,
+          "sha256": "f9095721d9ce13c507bc84671277c017796c0108022d1bada956d44d69eb8fa5"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/eat-1.webp",
+          "size": 1352874,
+          "sha256": "21f75e3602b23f1511258c07310fbf4b0c6fd6fd8770ec4aa7e0f53d3f4beb20"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/hop-0.webp",
+          "size": 1720144,
+          "sha256": "2efd00ccca96e717596fe0051de43bb92c4acceca57f7009a3462eeedbedde31"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/nap-0.webp",
+          "size": 2130918,
+          "sha256": "ae02c61a0f5f4d42892532172e4a0816b1e375a73a3bfd648b000bd8175272f1"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/nap-1.webp",
+          "size": 430514,
+          "sha256": "0ee8426b9beb249144c9f7a767f85ed88e93fbfd3a8ac0e695057ce82dc0a9e2"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/seat-turn-0.webp",
+          "size": 1710148,
+          "sha256": "9c43a5135d2e30bb6d9ff998b5e942df283b7f81c723d91c6c296791d7c748b7"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/seat-turn-1.webp",
+          "size": 1360720,
+          "sha256": "6d8ebfdbcf8f2a502192913c9dd96be4bbb6522e5f49f1bbe70a56b2cfb60265"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/rig.webp",
+          "size": 1626636,
+          "sha256": "9ece6e2dca88ca02a705af541330fe3617e4770d0b1b50b76cb3de6d5fe7b437"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/bow-0.webp",
+          "size": 596892,
+          "sha256": "e0693869ff769ff2f25d5f89c4fafccc2714dd7c398df622d13c7357d19c09cd"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/carry-0.webp",
+          "size": 862684,
+          "sha256": "b5048121e79985aa77b0bd0b5b7ce4d645336defff2af2021910389c8fd6a295"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/edge-left-0.webp",
+          "size": 1602442,
+          "sha256": "cfdaa3fdacb2a5888de71c8e3455077182a504e1a57bf053e1c4f56dd9effd11"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/edge-left-1.webp",
+          "size": 1010490,
+          "sha256": "9851882d9b1ac17f047773721709f1977f756b8d5a9fbd2efb0c63d72c1c8219"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/edge-right-0.webp",
+          "size": 1624248,
+          "sha256": "4de7d2cef1c01a27987b33492b88038dc78c4fef1ff805a29d35ab8f0b7f87f5"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/edge-right-1.webp",
+          "size": 1030272,
+          "sha256": "c1c532166c3ea6f4c9af6e3141fdee3a5f934b392b836cc78fda848e8bdacdfa"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/groom-0.webp",
+          "size": 1313378,
+          "sha256": "012a5073ef7bbd28e8172a0d43e65ef8bc64e8f2d60afdd68758c1f7b1e3f380"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/look-back-0.webp",
+          "size": 1202674,
+          "sha256": "e2ef4a11a651917653a74c66f4bd321b798b13bfa27a97ee2e8ce90c5ef044f1"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/rope-0.webp",
+          "size": 2392556,
+          "sha256": "fe2cc853a90dd3fb57c9df79203b989aa52f284ed237130650dfa5eabfcad724"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/rope-1.webp",
+          "size": 1503348,
+          "sha256": "f6279946abf5b097d6c74577387847f8adca88c146555cc129875b11315359fb"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/stretch-0.webp",
+          "size": 1241282,
+          "sha256": "6bf9130a5fc75979ff7a21b50db51188d9ca7b3b4e7f884672811bd34ec5be64"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/walk-left-0.webp",
+          "size": 1707988,
+          "sha256": "8645f38f407ebf7b538a77ee94daf31ce7571b210d68384c8a7fed7c37adf863"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/walk-left-1.webp",
+          "size": 1819026,
+          "sha256": "3873e74717631b981e1617e1a1fb1fbd841837dc6a455276489dbf218580e75a"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/walk-left-2.webp",
+          "size": 1688348,
+          "sha256": "c9a1f125b8a9815ca88ea02448262c63d717f157aaf674e92ffc8084819171be"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/walk-left-3.webp",
+          "size": 431700,
+          "sha256": "95fc1edcbddf06c3b8ef60a98a05f817b80f457d6d823cabc72724769480b208"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/walk-right-0.webp",
+          "size": 1727404,
+          "sha256": "8f740019c835c296e978ea60b747fdda69a2e7a52c064c1a398c47988348b1ab"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/walk-right-1.webp",
+          "size": 1820630,
+          "sha256": "8cd327f68261bba85d02ad8bdf1026992cbbd52184424d5cee363a186a08a7b8"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/walk-right-2.webp",
+          "size": 1687926,
+          "sha256": "8e6f39fc3f98cdcb169b7dd80f8f8c947f1fa80abe0a1547272a04d4f8dac2cb"
+        },
+        {
+          "rel": "chiikawa-usagi/assets/flow/walk-right-3.webp",
+          "size": 412064,
+          "sha256": "968aa559d8811d37125605df7be5b53b2f0f9efb76dc0687c9ba124bd7adf52d"
+        }
+      ]
+    }
+  }
+}
