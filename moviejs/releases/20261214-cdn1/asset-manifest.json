@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "release": "20261214-cdn1",
+  "base": "https://newcdnjs.wawacm.com/moviejs/releases/20261214-cdn1/",
+  "files": [
+    {
+      "path": "static/js/player-mobile-compat-20261214b.js",
+      "size": 18468,
+      "sha256": "cd0ca4f0562eef4b30d888c94f69ee5aedc390c017da5a9cdf03597cff6a6b6f"
+    },
+    {
+      "path": "static/js/player-controls-20261214b.js",
+      "size": 4991,
+      "sha256": "129c160437cc38b3bcf04b4ff591194a1487b72420729f164125c542becdf46a"
+    },
+    {
+      "path": "static/player/cj/dplayer/js/setting-20261214b.js",
+      "size": 19113,
+      "sha256": "d943d1b705c2819da57244d2ecba22aac672b5486f47a6296faebb6363669b25"
+    },
+    {
+      "path": "static/js/movie-search-20261211a.js",
+      "size": 17083,
+      "sha256": "bfedd3063b8c59ef080bba5a2ce201fa5ffdd77b8d832d6607bbaa8e1ecac7b4"
+    },
+    {
+      "path": "static/js/movie-player-frame-20261214b.js",
+      "size": 17549,
+      "sha256": "199677746884e49380c658206afc2a6643a729c55c817f4d5a125e8198dca762"
+    }
+  ]
+}
