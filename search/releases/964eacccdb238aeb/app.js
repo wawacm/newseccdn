@@ -1,0 +1,526 @@
+const $=s=>document.querySelector(s)
+const paths={
+ search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',doc:'<path d="M6 2.8h8l5 5V20a1.4 1.4 0 0 1-1.4 1.4H6A1.5 1.5 0 0 1 4.5 20V4.3A1.5 1.5 0 0 1 6 2.8Z"/><path d="M13.5 3v5H19M8 12h7.5M8 16h5"/>',
+ moon:'<path d="M20.5 14.3A9 9 0 1 1 9.7 3.5a7.6 7.6 0 0 0 10.8 10.8Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',go:'<path d="m9 6 6 6-6 6"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',
+ filter:'<path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/>',
+ user:'<circle cx="12" cy="8" r="3.7"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',
+ source:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',
+ chart:'<path d="M4 20V10m8 10V4m8 16v-7"/>',gear:'<circle cx="12" cy="12" r="8.7"/><circle cx="12" cy="12" r="3.1"/>',
+ key:'<circle cx="8" cy="15" r="5"/><path d="m12 12 9-9m-3 3 3 3m-7 1 2 2"/>',check:'<path d="m4 11 5 6L20 6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ book:'<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/>',
+ upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/>'
+}
+function el(tag,cls,...children){
+ const x=document.createElement(tag);if(cls)x.className=cls
+ x.append(...children.filter(c=>c!==null&&c!==undefined&&c!==false));return x
+}
+function icon(key,size=19){
+ const n=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ for(const [k,v] of Object.entries({width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))n.setAttribute(k,v)
+ n.innerHTML=paths[key];return n
+}
+function button(label,run,cls='',symbol=''){
+ const b=el('button',cls,symbol?icon(symbol,17):null,label);b.type='button'
+ b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{await run(b)}catch(e){fail(e)}finally{b.disabled=false}};return b
+}
+const main=$('#main'),dialog=$('#dialog'),body=$('#dialog-body')
+const params=new URLSearchParams(location.search)
+let me,project,tab='documents',timer,mode=localStorage.getItem('appearance')||'system',busy=0
+const palette=matchMedia('(prefers-color-scheme:dark)')
+const lang=localStorage.getItem('lang')||'zh-CN'
+const strings={'zh-CN':['搜索文档、标题或关键词','全部文档','搜索结果','筛选','没有找到相关内容','换个关键词，或减少筛选条件。','搜索','管理','访客','正在搜索…','清除筛选','下一页','上一页'],'zh-TW':['搜尋文件、標題或關鍵字','全部文件','搜尋結果','篩選','找不到相關內容','試試其他關鍵字或減少篩選條件。','搜尋','管理','訪客','搜尋中…','清除篩選','下一頁','上一頁'],en:['Search documents, titles or keywords','All documents','Results','Filters','No results','Try another keyword or remove a filter.','Search','Manage','Guest','Searching…','Clear filters','Next','Previous']}
+const t=strings[lang]||strings['zh-CN']
+document.documentElement.lang=lang; $('#search-nav').textContent=t[6];$('#manage-nav').textContent=t[7]
+const admin=location.pathname==='/console'
+$(admin?'#manage-nav':'#search-nav').setAttribute('aria-current','page')
+function paint(){
+ const dark=mode==='dark'||(mode==='system'&&palette.matches)
+ document.documentElement.dataset.theme=dark?'dark':'light'
+ $('#theme').replaceChildren(icon(dark?'sun':'moon',20))
+}
+paint();palette.addEventListener('change',paint)
+$('#theme').onclick=()=>{mode=document.documentElement.dataset.theme==='dark'?'light':'dark';localStorage.setItem('appearance',mode);paint()}
+$('#close-dialog').append(icon('close'));$('#close-dialog').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+function modal(title,...contents){$('#dialog-title').textContent=title;body.replaceChildren(...contents);if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
+function toast(s){clearTimeout(timer);$('#toast').hidden=false;$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').hidden=true,3400)}
+function fail(e){
+ const msg=navigator.onLine?e.message:'网络连接已断开'
+ if(dialog.open){body.querySelector('.danger.message')?.remove();body.prepend(el('p','danger message',msg))}else toast(msg)
+}
+function offline(){$('#offline').hidden=navigator.onLine}
+addEventListener('online',()=>{offline();init()});addEventListener('offline',offline);offline()
+function state(title,msg,btn=null,symbol='search'){return el('div','empty',icon(symbol,34),el('h2','',title),el('p','',msg),btn)}
+function note(s){return el('p','note',s)}
+function field(label,name,val='',type='text',props={}){
+ let n
+ if(Array.isArray(type)){n=el('select');for(const opt of type){const [k,v]=Array.isArray(opt)?opt:[opt,opt];n.append(new Option(v,k))}}
+ else if(type==='textarea')n=el('textarea')
+ else{n=el('input');n.type=type}
+ n.name=name;n.value=val;Object.assign(n,props)
+ return el('label','field',label,n)
+}
+async function request(path,data,signal){
+ const c=AbortSignal.timeout(13500)
+ const r=await fetch(path,{method:data?'POST':'GET',signal:signal?AbortSignal.any([signal,c]):c,headers:data?{'Content-Type':'application/json','X-CSRF-Token':me?.user?.csrf||''}:{},body:data?JSON.stringify(data):undefined,cache:'no-store',credentials:'same-origin'})
+ const j=await r.json().catch(()=>({error:'暂时无法连接服务'}))
+ if(!r.ok)throw Error(j.error||'请求失败')
+ return j
+}
+const call=(op,data={},signal)=>request('/api/'+op,{project:project?.id||0,...(['search','suggest','browse','click'].includes(op)?{timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}:{}),...data},signal)
+function dest(raw){
+ const u=new URL(raw);if(!/^https?:$/.test(u.protocol))throw Error('地址无效')
+ return u.host==='search.wawa.test'?u.pathname+u.search:u.href
+}
+function marked(obj){
+ const out=el('span'),chars=Array.from(obj.text);let at=0
+ if(obj.before)out.append('…')
+ for(const [start,end] of obj.marks){out.append(chars.slice(at,start).join(''),el('mark','',chars.slice(start,end).join('')));at=end}
+ out.append(chars.slice(at).join(''));if(obj.after)out.append('…');return out
+}
+function scope(){
+ const sel=el('select');sel.setAttribute('aria-label','切换项目')
+ if(me.previous)sel.append(new Option('上一页项目','prev'))
+ for(const p of me.projects)sel.append(new Option(p.name,p.id,false,p.id===project.id))
+ if(me.next)sel.append(new Option('下一页项目','more'))
+ sel.onchange=async()=>{
+  let next=me.projects.find(p=>p.id===+sel.value)
+  if(!next){
+   const back=sel.value==='prev';sel.disabled=true
+   try{
+    const page=await request('/api/me?'+(back?'before='+me.previous:'after='+me.next))
+    if(!sel.isConnected)return
+    if(!page.projects.length){await init();return}
+    me=page;next=page.projects.at(back?-1:0)
+   }catch(e){sel.value=String(project.id);sel.disabled=false;fail(e);return}
+  }
+  project=next;sessionStorage.setItem('project',project.id);tab='documents';render()
+ }
+ return el('div','scope',el('label','scope-selector',el('h1','',project.name),me.projects.length>1||me.previous||me.next?icon('down',23):null,sel),admin&&me.user&&me.risk?button('新建项目',newProject,'','plus'):null)
+}
+function account(){
+ const picker=field('界面语言','language',lang,[['zh-CN','简体中文'],['zh-TW','繁體中文'],['en','English']])
+ picker.lastChild.onchange=e=>{localStorage.setItem('lang',e.target.value);location.reload()}
+ const appearance=field('外观','appearance',mode,[['system','跟随系统'],['light','浅色'],['dark','深色']])
+ appearance.lastChild.onchange=e=>{mode=e.target.value;localStorage.setItem('appearance',mode);paint()}
+ const items=[picker,appearance]
+ if(me.user)items.push(button('退出搜索站',async()=>{await request('/auth/logout',{});sessionStorage.clear();location.assign('/')},'danger'))
+ else if(me.login){const login=el('a','','使用 AppSec 登录');login.href='/auth/login';items.push(login)}
+ else items.push(note('私有测试入口只供演示。请在正式站使用统一登录。'))
+ modal(me.user?.nickname||'访客设置',el('div','stack',...items))
+}
+async function init(){
+ try{
+  me=await request('/api/me')
+  const wanted=Number(params.get('project')||sessionStorage.getItem('project'))
+  project=me.projects.find(p=>p.id===wanted)
+  if(!project&&me.next&&Number.isSafeInteger(wanted)&&wanted>me.next){
+   const found=await request('/api/me?after='+(wanted-1))
+   if(found.projects[0]?.id===wanted){me=found;project=found.projects[0]}
+  }
+  if(admin&&me.user&&!['owner','admin','editor'].includes(project?.role))project=me.projects.find(p=>['owner','admin','editor'].includes(p.role))||project
+  project=project||me.projects[0]
+  if(admin&&me.user){
+   const remaining=Math.max(0,me.user.expires*1000-Date.now())
+   clearTimeout(window.sessionEnd);window.sessionEnd=setTimeout(()=>location.replace('/console'),remaining+1200)
+  }
+  $('#account').replaceChildren(el('span','avatar',icon('user',17)),el('span','',me.user?.nickname||t[8]));$('#account').onclick=account
+  render()
+ }catch(e){main.replaceChildren(state('暂时无法连接',e.message,button('重试',init)))}
+}
+function render(){
+ busy++
+ main.classList.toggle('wide',admin);main.replaceChildren();document.onkeydown=null
+ if(!project){const ready=me.user&&me.risk;main.append(state('还没有项目',me.user&&!me.risk?'当前入口未接通安全验证，暂时无法新建项目。':'登录后创建项目，添加第一批文档。',button(ready?'新建项目':'账号设置',ready?newProject:account)));return}
+ if(admin){dashboard();return}
+ main.append(scope());searchPanel(main)
+}
+function searchPanel(root){
+ const input=el('input');Object.assign(input,{type:'search',placeholder:t[0],maxLength:80,autocomplete:'off',spellcheck:false})
+ if(!admin&&project.slug==='docs'){input.value=(sessionStorage.getItem('wsearch-demo')||'').slice(0,80);sessionStorage.removeItem('wsearch-demo')}
+ input.id='q';input.setAttribute('role','combobox');input.setAttribute('aria-controls','suggest');input.setAttribute('aria-label',t[0]);input.setAttribute('aria-expanded','false')
+ const sug=el('div','suggest');sug.id='suggest';sug.hidden=true;sug.setAttribute('role','listbox')
+ const clear=button('',()=>{input.value='';input.focus();load(1)},'icon','close');clear.setAttribute('aria-label','清空搜索')
+ const submit=button('',()=>load(1),'submit','arrow');submit.setAttribute('aria-label',t[6])
+ const hint=el('kbd','','/'),box=el('div','searchbox',icon('search',23),input,clear,hint,submit)
+ const wrap=el('div','search-wrap',box,sug)
+ const title=el('h2'),count=el('span'),out=el('div');out.setAttribute('aria-live','polite')
+ const live=el('div','inline',title,count)
+ const filter=el('form','filters',field('分类','category','','text',{placeholder:'全部分类',maxLength:64}),field('标签','tag','','text',{placeholder:'全部标签',maxLength:64}),field('语言','lang','',[['','不限'],['zh-CN','简体中文'],['zh-TW','繁體中文'],['en','English']]),field('起始日期','from','','date'),field('截止日期','until','','date'))
+ filter.hidden=true;filter.onsubmit=e=>{e.preventDefault();load(1)};filter.onchange=()=>load(1)
+ filter.append(button(t[10],()=>{filter.reset();load(1)}))
+ const toggle=button(t[3],()=>{filter.hidden=!filter.hidden;toggle.setAttribute('aria-expanded',!filter.hidden)},'filter-button','filter')
+ toggle.setAttribute('aria-expanded','false')
+ root.append(wrap,el('div','tools',live,toggle),filter,out)
+ const cursors=[0,0]
+ let index=-1,ac,task,seq=0,composing=false,current=[],loaded='',resultIndex=-1
+ function close(){sug.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');index=-1}
+ function setButtons(){clear.hidden=submit.hidden=!input.value;hint.hidden=!!input.value}
+ function filters(){
+  const f=Object.fromEntries(new FormData(filter));if(f.from)f.from=Date.parse(f.from)/1000;if(f.until)f.until=Date.parse(f.until)/1000+86399
+  return Object.fromEntries(Object.entries(f).filter(([,v])=>v!==''))
+ }
+ async function load(page=1,instant=false){
+  clearTimeout(task);ac?.abort();ac=new AbortController();const id=++seq
+  const q=input.value.trim();close();setButtons();resultIndex=-1
+  const f=filters();const query={q,page,...f};if(page===1)cursors.length=2;if(!q)query.after=cursors[page]||0
+  if(f.from&&f.until&&f.from>f.until){current=[];count.textContent='';out.replaceChildren(state('日期范围无效','截止日期应在起始日期当天或之后。'));return}
+  if(!instant){current=[];title.textContent=q?t[2]:t[1];count.textContent='';out.replaceChildren(el('div','pending',t[9]))}
+  try{
+   const r=await call(q?'search':'browse',query,ac.signal)
+   if(seq!==id||!root.isConnected)return
+   if(!q)cursors[page+1]=r.next
+   current=r.items;loaded=q;title.textContent=q?t[2]:t[1];count.textContent=String(r.total)+(r.limited?'+':'')
+   out.replaceChildren()
+   if(!current.length){if(page>1){out.append(button(t[12],()=>load(page-1)));return}out.append(state(q?t[4]:'暂无文档',q?t[5]:'这个范围内还没有可见的文档。',button(t[10],()=>{input.value='';filter.reset();load()})));return}
+   if(r.fuzzy)out.append(note('包含拼写相近的结果'))
+   const list=el('ul','results')
+   current.forEach((item,i)=>{
+    const text=el('div','result-text',el('h3','',marked(item.title)),el('p','',marked(item.summary)))
+    const crumbs=el('div','crumbs')
+    const trail=[...new Set([...(item.breadcrumbs||[]).filter(x=>x!==project.name&&x!=='云亦搜索'),item.category].filter(Boolean))]
+    trail.forEach((v,j)=>{if(j)crumbs.append(icon('go',12));crumbs.append(v)})
+    if(item.published)crumbs.append(el('span','','·'),new Date(item.published*1000).toLocaleDateString(lang,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}))
+    text.append(crumbs)
+    const row=el('a','result',el('div','doc-icon',icon('doc',22)),text,el('span','go',icon('go',18)))
+    row.href=dest(item.url);row.id='hit-'+i;row.rel='noopener noreferrer'
+    row.onclick=()=>{if(r.receipt)fetch('/api/click',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({project:project.id,id:item.id,receipt:r.receipt})}).catch(()=>{})}
+    list.append(el('li','',row))
+   })
+   out.append(list)
+   if(r.total>r.size||page>1)out.append(el('div','pagin',page>1?button(t[12],()=>load(page-1)):null,String(page),(q?page*r.size<r.total:r.next)?button(t[11],()=>load(page+1)):null))
+   if(page>1)box.scrollIntoView({block:'nearest'})
+  }catch(e){if(seq===id&&e.name!=='AbortError')out.replaceChildren(state('无法显示结果',e.message,button('重试',()=>load(page))))}
+ }
+ async function suggest(){
+  const q=input.value.trim();if(!q){load();return}
+  const id=++seq;ac?.abort();ac=new AbortController()
+  try{
+   const r=await call('suggest',{q,...filters()},ac.signal)
+   if(id!==seq||input.value.trim()!==q||document.activeElement!==input)return
+   sug.replaceChildren();index=-1
+   for(const [i,item] of r.items.entries()){
+    const b=button(marked(item.title),()=>{input.value=item.title.text;load();input.focus()},'','search')
+    b.id='choice-'+i;b.setAttribute('role','option');b.setAttribute('aria-selected','false')
+    b.onpointerdown=e=>e.preventDefault();sug.append(b)
+   }
+   sug.hidden=!r.items.length;input.setAttribute('aria-expanded',!sug.hidden)
+   task=setTimeout(()=>{if(id===seq&&index<0)load(1,true)},650)
+  }catch(e){if(id===seq&&e.name!=='AbortError')load()}
+ }
+ input.oninput=()=>{resultIndex=-1;setButtons();clearTimeout(task);seq++;ac?.abort();close();if(!composing)task=setTimeout(suggest,200)}
+ input.oncompositionstart=()=>composing=true;input.oncompositionend=()=>{composing=false;input.oninput()}
+ input.onblur=()=>{setTimeout(close,130)}
+ input.onkeydown=e=>{
+  if(e.isComposing)return
+  if(e.key==='Escape'){if(!sug.hidden){close();clearTimeout(task)}else if(input.value)clear.click();else input.blur();return}
+  if(e.key==='Enter'){e.preventDefault();if(!sug.hidden&&index>=0)sug.children[index].click();else if(resultIndex>=0&&loaded===input.value.trim())$('#hit-'+resultIndex)?.click();else load();return}
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return
+  e.preventDefault();const dir=e.key==='ArrowDown'?1:-1
+  if(!sug.hidden){
+   clearTimeout(task);const n=sug.children.length;index=index<0?(dir===1?0:n-1):(index+n+dir)%n
+   Array.from(sug.children).forEach((x,i)=>x.setAttribute('aria-selected',i===index));input.setAttribute('aria-activedescendant','choice-'+index)
+  }else if(current.length){resultIndex=(resultIndex+current.length+dir)%current.length;out.querySelectorAll('.result').forEach((x,i)=>x.classList.toggle('active',i===resultIndex));$('#hit-'+resultIndex)?.scrollIntoView({block:'nearest'})}
+ }
+ document.onkeydown=e=>{if(!dialog.open&&((e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))||((e.metaKey||e.ctrlKey)&&e.key==='k'))){e.preventDefault();input.focus();input.select()}}
+ load()
+}
+
+function consoleTools(ctx){
+ const {el,icon,button,field,modal,note,call,request,toast,fail,state,scope,searchPanel,dialog,main,init,me,project}=ctx
+ const panel=el('section','panel'),side=el('div','side')
+ const can=['owner','admin'].includes(project?.role)
+ const guarded=(...args)=>{const b=button(...args);if(!me.risk){b.disabled=true;b.title='当前私有入口未接通 IPRC 安全验证'}return b}
+ const tabs=[['documents','索引文档','doc'],['search','测试搜索','search'],['sources','数据源','source'],['stats','搜索分析','chart'],['evaluate','质量评估','check'],['settings','搜索设置','gear'],['keys','接入密钥','key'],['members','项目成员','user']]
+ let active='documents',round=0
+ function form(title,fields,save,action='保存'){
+  const f=el('form','stack',...fields)
+  const submit=el('button','primary',action);submit.type='submit';f.append(submit)
+  f.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{const v=Object.fromEntries(new FormData(f));const keep=await save(v);if(!keep){dialog.close();toast('已保存');show(active)}}catch(e){fail(e)}finally{submit.disabled=false}}
+  modal(title,f)
+ }
+ const parse=s=>s.split(/[\n,，]/).map(x=>x.trim()).filter(Boolean)
+ const fmt=n=>n?new Date(n*1000).toLocaleString():'—'
+ const entry=(name,sub,...actions)=>el('div','entry',el('div','',el('strong','',name),sub?el('p','',sub):null),el('div','inline',...actions))
+ const bar=(title,...buttons)=>el('div','section-head',el('h2','',title),el('div','inline',...buttons))
+ const metrics=items=>el('div','metric',...items.map(([k,v])=>el('div','',el('b','',String(v)),el('span','',k))))
+ // Adapted from the authorized IPRC Web V3 fullscreen integration.
+  const global=window
+  function lockPage() {
+    const html=document.documentElement, body=document.body;
+    if (!html || !body) return function(){};
+    const key=Symbol.for('iprc.scrollLock');
+    if (html[key]) { html[key].count++; return html[key].release; }
+    const x=global.scrollX, y=global.scrollY, undo=[];
+    function set(node,name,value) {
+      const s=node.style, old=s.getPropertyValue(name), priority=s.getPropertyPriority(name);
+      s.setProperty(name,value,'important');
+      undo.push(()=>old?s.setProperty(name,old,priority):s.removeProperty(name));
+    }
+    const stop=e=>{ if(e.cancelable && !e.ctrlKey) e.preventDefault(); };
+    for (const node of [html,body]) {
+      set(node,'overflow-x','hidden');set(node,'overflow-y','hidden');
+      set(node,'overscroll-behavior-x','none');set(node,'overscroll-behavior-y','none');
+    }
+    if (global.navigator.maxTouchPoints>0 || 'ontouchstart' in global) {
+      set(body,'position','fixed');set(body,'top',-y+'px');set(body,'left',-x+'px');
+      set(body,'width','100%');
+    }
+    for (const name of ['touchmove','wheel']) {
+      global.addEventListener(name,stop,{capture:true,passive:false});
+    }
+    const lock=html[key]={count:1,release(){
+      if (--lock.count) return;
+      delete html[key];
+      for (const name of ['touchmove','wheel']) global.removeEventListener(name,stop,true);
+      while(undo.length)undo.pop()();
+      if (global.scrollX!==x || global.scrollY!==y) {
+        set(html,'scroll-behavior','auto');
+        global.scrollTo(x,y);
+        undo.pop()();
+      }
+    }};
+    return lock.release;
+  }
+  // One full-viewport hosted dialog, with a local close button until it announces readiness.
+  function openHostedVerification(session) {
+    const url=new URL(session.url);
+    if (url.origin!=='https://iprc.wawacm.com'||url.pathname!=='/verify') throw Error('验证地址不正确');
+    const params=new URLSearchParams(url.hash.slice(1));
+    if (params.get('id')!==session.session_id||!params.get('ticket')) throw Error('验证凭据已失效');
+    params.set('embed',location.origin);
+    url.hash=params.toString();
+    return new Promise((resolve,reject)=>{
+      const root=document.createElement('div'), frame=document.createElement('iframe'), close=document.createElement('button');
+      const previous=document.activeElement;
+      root.setAttribute('role','dialog');
+      root.setAttribute('aria-modal','true');
+      root.setAttribute('aria-label','安全验证');
+      root.style.cssText='position:fixed;inset:0;z-index:2147483646;background:transparent';
+      frame.style.cssText='border:0;display:block;width:100%;height:100%;background:transparent';
+      frame.referrerPolicy='no-referrer';
+      frame.title='人机验证';
+      close.type='button';
+      close.textContent='关闭';
+      close.style.cssText='position:absolute;right:18px;top:calc(16px + env(safe-area-inset-top));border:0;padding:10px;background:white;color:#475569;border-radius:12px';
+      const unlock=lockPage();
+      function leave(){finish(Error('验证已取消，请重试。'));}
+      let done=false;
+      const timer=setTimeout(()=>finish(Error('验证已超时，请重试')),300000);
+      function finish(error,result) {
+        if(done)return;
+        done=true;
+        clearTimeout(timer);
+        global.removeEventListener('message',message);
+        global.removeEventListener('pagehide',leave);
+        root.remove();
+        unlock();
+        if (previous?.isConnected) previous.focus?.({preventScroll:true});
+        if(error)reject(error);else resolve(result);
+      }
+      function message(event) {
+        if (event.origin!==url.origin||event.source!==frame.contentWindow||event.data?.session_id!==session.session_id)return;
+        switch(event.data.type) {
+          case 'iprc-ready':
+            close.hidden=true;
+            frame.focus({preventScroll:true});
+            break;
+          case 'iprc-cancel':finish(Error('验证已取消，请重试。'));break;
+          case 'iprc-unavailable':finish(Error('安全验证暂时不可用，请重试。'));break;
+          case 'rc-verification':finish(null,event.data);break;
+        }
+      }
+      close.onclick=()=>finish(Error('验证已取消，请重试。'));
+      global.addEventListener('message',message);
+      root.append(frame,close);
+      global.addEventListener('pagehide',leave);
+      document.body.appendChild(root);
+      frame.src=url.href;
+    });
+  }
+ async function safe(op,payload={}){
+  if(!me.risk)throw Error('此操作需要 IPRC 校验。当前私有入口没有已登记的风控凭据或可信公网地址。')
+  if(op==='projects/create')payload={project:0,...payload}
+  const data={project:project?.id||0,...payload}
+  // The hosted V3 page owns the AURA scan and any challenge. No SDK or account data on the CDN.
+  const was=dialog.open;if(was)dialog.close()
+  try{
+   const context={project:data.project,op,payload:data}
+   const session=await call('risk/create',{...context,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'})
+   const commit=await call('risk/commit',{...context,session_id:session.session_id})
+   if(commit.recorded!==true)throw Error('验证尚未登记')
+   const proof=await openHostedVerification(session)
+   if(!proof.token||proof.session_id!==session.session_id)throw Error('验证已失效')
+   return await call(op,{...payload,proof:{session_id:proof.session_id,token:proof.token}})
+  }finally{if(was&&!dialog.open)dialog.showModal()}
+ }
+ function confirm(title,msg,cb){
+  modal(title,el('p','',msg),button('确认',async()=>{await cb();dialog.close();toast('操作已提交');show(active)},'primary'))
+ }
+ function create(){
+  form('新建项目',[field('项目名称','name','','text',{required:true,maxLength:96}),field('英文标识','slug','','text',{placeholder:'product-docs',required:true,pattern:'[a-z][a-z0-9-]{1,58}'}),field('所属空间','tenant','0',[['0','新建独立空间'],...(project?.role==='owner'?[[String(project.tenant),'与当前项目相同']]:[])])],async v=>{
+   const r=await safe('projects/create',v);sessionStorage.setItem('project',String(r.id));dialog.close();await init();return true
+  },'创建项目')
+ }
+ async function docs(before=0){
+  const [list,p]=await Promise.all([call('documents',{before}),call('projects/info')])
+  const head=bar('索引文档',can&&!p.building?guarded('重建索引',()=>confirm('重建索引','旧版本会继续提供查询，完成后自动切换。',()=>safe('rebuild'))):null,can&&list.length?button('导出本页',async()=>{
+   const rows=await call('documents/export',{before})
+   const file=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}))
+   const a=el('a');a.href=file;a.download=project.slug+'-documents.json';a.click();setTimeout(()=>URL.revokeObjectURL(file),1500)
+  }):null,button('刷新',()=>show(active)))
+  const items=list.map(d=>entry(d.title,d.category+' · v'+d.version+' · '+(d.indexed===d.version?'已索引':'排队中'),button('预览',async()=>{
+   const row=await call('preview',{id:d.id})
+   const link=el('a','','查看原文');link.href=ctx.dest(row.url);link.target='_blank';link.rel='noreferrer noopener'
+   const actions=el('div','toolbar',link)
+   if(can&&row.source_kind!=='push')actions.append(button('重新抓取',async()=>{await call('documents/refetch',{id:d.id});dialog.close();toast('已加入队列')}))
+   if(can)actions.append(guarded('删除',()=>confirm('删除文档','将从本项目移除这篇文档。',()=>safe('documents/delete',{id:d.id,version:d.version})),'danger'))
+   modal(row.title,note([...(row.meta.breadcrumbs||[]),row.visibility,'版本 '+row.version].join(' › ')),el('p','',row.body),actions)
+  })))
+  return [head,metrics([['文档',p.doc_count],['当前索引','v'+p.live],['状态',p.building?'重建中':'可用']]),...items,list.length===0?note('还没有可见文档。'):null,el('div','toolbar',before?button('返回首页',()=>show(active)):null,list.length===30?button('下一页',()=>show(active,list.at(-1).id)):null)]
+ }
+ async function addSource(){
+  const p=await call('projects/info')
+  const approved=Object.entries(p.approved).map(([k,v])=>k+' '+v.join('、')).join('，')
+  form('添加数据源',[
+   note(approved?'已批准范围 · '+approved:'尚无获批域名。请先由服务器管理员确认允许的路径。'),
+   el('div','pair',field('名称','name','','text',{required:true}),field('类型','kind','web',[['web','网站'],['sitemap','Sitemap'],['rss','RSS / Atom'],['json','JSON'],['url','单网址'],['batch','批量网址'],['push','Push API'] ])),
+   field('授权域名，逗号分隔','domains','','text',{required:true,placeholder:'docs.example.com'}),
+   field('入口网址，每行一条。Push 可留空','seeds','','textarea'),
+   el('div','pair',field('包含路径','include','/'),field('排除路径','exclude','')),
+   el('div','pair',field('保留的参数','params','page'),field('分类','category','文档')),
+   el('div','pair',field('抓取深度','depth','2','number'),field('最大页数','pages','200','number')),
+   el('div','pair',field('总流量上限（MB）','mb','10','number'),field('最长用时（秒）','duration','1800','number')),
+   el('div','pair',field('请求间隔（秒）','interval','2','number'),field('并发上限','concurrency','1','number')),
+   el('div','pair',field('更新周期（秒，0 为手动）','schedule','0','number'),field('可见范围','visibility','team',[['team','团队成员'],['public','公开查询']])),
+   field('抓取标识','ua','WawaSearchBot/1.0'),field('允许的协议','http','0',[['0','仅 HTTPS'],['1','HTTPS 与 HTTP']])
+  ],async v=>{for(const k of ['domains','include','exclude','params','seeds'])v[k]=parse(v[k]);v.bytes=+v.mb*1048576;v.http=v.http==='1';await safe('sources/add',v)},'添加')
+ }
+ function tune(s){
+  const c=s.config
+  const num=(name,label,min,max)=>field(label,name,c[name],'number',{min,max,required:true})
+  form('抓取设置',[
+   el('div','pair',num('depth','深度',0,10),num('pages','页数',1,100000)),
+   el('div','pair',num('duration','最长用时（秒）',10,86400),num('bytes','总流量（字节）',1024,1073741824)),
+   el('div','pair',num('interval','最短间隔（秒）',1,600),num('concurrency','并发上限',1,3)),
+   num('schedule','更新周期（秒，0 为手动）',0,2592000),field('抓取标识','ua',c.ua,'text',{required:true,maxLength:100})
+  ],async v=>{await safe('sources/configure',{id:s.id,...v})})
+ }
+ function pages(items,cursor,field='id'){
+  if(!cursor&&items.length<100)return null
+  return el('div','toolbar',cursor?button('返回首页',()=>show(active)):null,items.length===100?button('下一页',()=>show(active,items.at(-1)[field])):null)
+ }
+ async function sources(before=0){
+  const items=await call('sources',{before})
+  return [bar('数据源',button('刷新',()=>show(active)),can?guarded('添加',addSource,'primary','plus'):null),...items.map(s=>{
+   if(s.state==='withdrawn')return entry(s.name,'授权已撤销 · 已停止收录')
+   const c=s.config;const status=s.paused?'已暂停':({idle:'待启动',running:'抓取中',failed:'有失败项',truncated:'已达页数上限',complete:'已完成'}[s.state]||s.state)
+   return entry(s.name,(s.kind==='push'?'#'+s.id+' · ':'')+status+' · '+s.kind.toUpperCase()+' · '+s.fetched+'/'+s.queued+' · '+c.domains.join(', '),button('详情',async()=>{
+    const jobs=await call('jobs',{id:s.id})
+    const history=el('div','stack')
+    function renderJobs(rows){
+     history.append(...rows.map(j=>entry(new URL(j.url).pathname,(j.reason||j.status)+' · 尝试 '+j.attempts+' 次')))
+     if(rows.length===60){
+      const more=button('更早的任务',async()=>{
+       const older=await call('jobs',{id:s.id,before:rows.at(-1).id})
+       history.replaceChildren();renderJobs(older)
+      })
+      history.append(more)
+     }
+     if(rows!==jobs)history.append(button('最新任务',()=>{history.replaceChildren();renderJobs(jobs)}))
+    }
+    renderJobs(jobs)
+    const limits=s.kind==='push'?note('仅通过绑定此数据源的写入密钥接收文档。'):el('div','',
+      note('已收取 '+(s.bytes_in/1024).toFixed(1)+' KiB / '+(c.bytes/1048576).toFixed(1)+' MiB · 最多 '+c.pages+' 页'),
+      note('深度 '+c.depth+' · 每 '+c.interval+' 秒 · 并发 '+c.concurrency+' · 最长 '+c.duration+' 秒'),
+      note(c.schedule?'下一轮 '+fmt(s.next_run):'手动更新'),can&&s.state!=='running'?guarded('抓取设置',()=>tune(s)):null)
+    modal(s.name,note('允许 '+c.domains.join('、')+' '+c.include.join('，')+'　排除 '+(c.exclude.join('，')||'无')),limits,history)
+   }),can?button(s.paused?'恢复':'暂停',async()=>{await call('sources/pause',{id:s.id,paused:!s.paused});await show(active)}):null,can&&!s.paused&&s.state!=='running'&&s.kind!=='push'?button('抓取',async()=>{await call('sources/start',{id:s.id});await show(active)}):null)
+  }),pages(items,before),!items.length?note(before?'已到列表末尾。':'添加站点或 Push 数据源后，就可以开始收录。'):null]
+ }
+ async function stats(){
+  const {rows,totals:a}=await call('statistics')
+  return [bar('近 30 天的公开搜索'),metrics([['搜索次数',a.searches],['零结果',a.misses],['点击率',+a.searches?(100*a.clicks/a.searches).toFixed(1)+'%':'—']]),el('h3','','热门关键词'),...rows.map(x=>entry(x.term,x.times+' 次搜索 · '+x.clicks+' 次点击')),rows.length?null:note('统计词累计 3 次后显示。'),el('h3','','无结果查询'),...rows.filter(x=>+x.misses).map(x=>entry(x.term,x.misses+' 次')),rows.some(x=>+x.misses)?null:note('暂无可显示的关键词。')]
+ }
+ async function evaluate(){
+  const rows=await call('evaluate'),items=rows.map(r=>entry(r.phrase,r.expected)),progress=note('按预期网址检查前十条结果。')
+  return [bar('质量评估',can?button('添加查询',()=>form('添加查询',[field('关键词','phrase'),field('预期文档网址','expected','','url',{required:true})],async v=>{await call('evaluate/save',v)})):null,rows.length?button('开始评估',async()=>{
+   let hit=0,empty=0,i=0
+   for(const r of rows){if(!progress.isConnected)return;const res=await call('search',{q:r.phrase})
+    const rank=res.items.findIndex(x=>x.url===r.expected)+1;if(rank===1)hit++;if(!res.items.length)empty++
+    const item=items[i++];item.querySelector('.rank')?.remove();item.append(el('span','rank',rank?'第 '+rank+' 位':'未命中'));progress.textContent=i+' / '+rows.length+'　首位命中 '+hit+'　零结果 '+empty
+   }
+  },'primary'):null),progress,...items]
+ }
+ async function settings(){
+  const p=await call('projects/info'),c=p.settings
+  const lines=obj=>Object.entries(obj||{}).map(([k,v])=>k+' = '+(Array.isArray(v)?v.join(', '):v)).join('\n')
+  const f=el('form','stack',
+   el('div','pair',field('标题权重','titleWeight',c.titleWeight,'number',{min:1,max:50}),field('正文权重','bodyWeight',c.bodyWeight,'number',{min:1,max:50})),
+   field('同义词，每行一组','synonyms',lines(c.synonyms),'textarea',{placeholder:'登录 = 登入, sign in'}),
+   field('置顶文档，每行一条','pins',lines(c.pins),'textarea',{placeholder:'入门 = https://docs.example.com/start'}),
+   field('停用词','stop',(c.stop||[]).join(', ')),
+   field('公开统计词，留空仅统计总量','analyticsTerms',(c.analyticsTerms??Object.entries(c.synonyms||{}).flatMap(([term,group])=>[term,...group])).join(', '),'textarea'),
+   field('允许嵌入的 HTTPS 来源','origins',(c.origins||[]).join('\n'),'textarea'),
+   field('访客入口','listed',c.listed?'yes':'no',[['no','仅使用查询密钥'],['yes','允许站内访客查看公开文档']]))
+  if(can&&me.risk)f.append(guarded('保存设置',async()=>{
+   const v=Object.fromEntries(new FormData(f))
+   const pairs=(s,multi)=>Object.fromEntries(s.split('\n').filter(x=>x.trim()).map(line=>{const i=line.indexOf('=');if(i<1)throw Error('请用等号连接关键词和内容');const value=line.slice(i+1).trim();return [line.slice(0,i).trim(),multi?parse(value):value]}))
+   const settings={...v,synonyms:pairs(v.synonyms,true),pins:pairs(v.pins,false),stop:parse(v.stop),analyticsTerms:parse(v.analyticsTerms),origins:parse(v.origins),listed:v.listed==='yes'}
+   await safe('settings/save',{settings});toast('已保存')
+  },'primary'))
+  else f.querySelectorAll('textarea,input,select').forEach(x=>x.disabled=true)
+  f.onsubmit=e=>e.preventDefault()
+  return [bar('搜索设置'),f]
+ }
+ async function keys(before=0){
+  const list=await call('keys',{before})
+  return [bar('接入密钥',guarded('新建密钥',async()=>{
+   const first=await call('sources')
+   const sources=first.filter(s=>s.kind==='push'&&s.state!=='withdrawn')
+   form('新建密钥',[field('名称','label','站内搜索'),field('用途','scope','search',[['search','仅查询公开内容'],['push','写入指定数据源']]),field('查询分类，留空表示不限','category'),first.length===100?field('Push 数据源编号','source','','number',{min:1,placeholder:'仅写入时填写'}):field('Push 数据源','source','',[['','仅写入时选择'],...sources.map(s=>[s.id,s.name])]),el('div','pair',field('每分钟请求数','rpm','60','number'),field('有效天数','days','30','number'))],async v=>{
+    const result=await safe('keys/create',v);modal('请立即保存密钥',note('只显示一次。写入密钥仅可保存在服务端。'),el('pre','',result.key),button('复制',async()=>{await navigator.clipboard.writeText(result.key);dialog.close();toast('已复制');show(active)}));return true
+   },'生成密钥')
+  },'primary','plus')),note('搜索密钥仅能查询当前项目的公开文档。'),...list.map(k=>entry(k.label,k.scope+' · '+k.rpm+' 次/分 · '+(k.revoked?'已撤销':fmt(k.expires)),!k.revoked?guarded('撤销',()=>confirm('撤销密钥','使用此密钥的调用将立即失效。',()=>safe('keys/revoke',{id:k.id})),'danger'):null)),pages(list,before)]
+ }
+ async function members(after=''){
+  const list=await call('members',{after})
+  const edit=(s='',r='reader')=>form('项目成员',[field('AppSec 用户编号','subject',s,'text',{required:true,readOnly:!!s}),field('权限','role',r,[['reader','只读'],['editor','编辑'],['admin','管理'],['remove','移除']])],async v=>{await safe('members/change',v)})
+  return [bar('项目成员',project.role==='owner'?guarded('添加成员',()=>edit(),'primary','plus'):null),...list.map(m=>entry(m.subject,({owner:'所有者',reader:'只读',editor:'编辑',admin:'管理员'})[m.role],project.role==='owner'&&m.role!=='owner'?guarded('修改',()=>edit(m.subject,m.role)):null)),pages(list,after,'subject')]
+ }
+ async function show(key,cursor){
+  const generation=++round;active=key;document.onkeydown=null
+  for(const b of side.children)b.setAttribute('aria-current',b.dataset.key===key?'page':'false')
+  panel.replaceChildren(el('div','pending','正在加载…'))
+  if(key==='search'){panel.replaceChildren();searchPanel(panel);return}
+  try{const data=await ({documents:docs,sources,stats,evaluate,settings,keys,members})[key](cursor)
+   if(generation===round)panel.replaceChildren(...data.filter(Boolean))
+  }catch(e){if(generation===round)panel.replaceChildren(state('无法加载',e.message,button('重试',()=>show(key))))}
+ }
+ function run(){
+  if(!me.user||!['admin','owner','editor'].includes(project.role)){
+   if(!me.user&&me.login){
+    main.append(state('登录云亦搜索','使用统一通行证管理项目、数据源和搜索组件。',button('使用 AppSec 登录',()=>location.assign('/auth/login'),'primary'),'lock'))
+   }else if(me.user&&me.risk){
+    main.append(scope(),state('创建你的第一个搜索项目','填写项目名称，再添加已授权的网站或文档。',button('创建项目',create,'primary','plus'),'book'))
+   }else main.append(scope(),state('需要项目管理权限',me.login?'暂时无法验证当前来源。':'访客可以检索公开示例文档。',button('返回搜索',()=>location.assign('/search'),'primary'),'lock'))
+   return
+  }
+  for(const [key,name,symbol] of tabs){
+   if(['keys','members'].includes(key)&&!can)continue
+   const b=button(name,()=>show(key),'',symbol);b.dataset.key=key;side.append(b)
+  }
+  main.append(scope())
+  if(can&&!me.risk)main.append(note('此入口未接通 IPRC。需要安全验证的操作已停用。'))
+  main.append(el('div','shell',side,panel))
+  show(active)
+ }
+ return {run,create}
+}
+
+function tools(){return consoleTools({el,icon,button,field,modal,note,call,request,toast,fail,state,scope,searchPanel,dialog,main,init,me,project,dest})}
+function newProject(){tools().create()}
+function dashboard(){tools().run()}
+init()
