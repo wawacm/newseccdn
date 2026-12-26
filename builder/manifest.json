@@ -1,0 +1,21 @@
+{
+  "release": "a600e70d75e47a41",
+  "integrity": {
+    "app.js": "sha384-Q4fkWOM6fHtJgv5KVRXkq9ZDKlKGvPUGP1ErK6/zdLODOuN9XUJ5K+q/StM1ifVB",
+    "bay.webp": "sha384-6NxXcVPM5nnpFhQ2YBubv7mYZsFVIy48QKoD4N4XrrNnlMDjgKvUiymAk5JVVgy+",
+    "craft.webp": "sha384-e2OoSkWT8YgMl56ivyMaRd0RTcdAHVc2fW1eh3LzjFS+YHRrYYsieauhTB41wViu",
+    "fontawesome-webfont-3KIJVIEY.svg": "sha384-cpmd2Pb8rcQw0Rb0JqVxqpRf1aPgEYmq/SvC4aU562SjUEQ+KClejtxnrYLwTOI1",
+    "fontawesome-webfont-5GKVPAEF.woff2": "sha384-wmfasCsFE3p9BgQSCciiJ0R6GvOSsKKZJMXBvTiCuWa3ypa5yXGVjSdzuU/ON6P6",
+    "fontawesome-webfont-FMJ3VJ65.eot": "sha384-aT4Js4F9nY6/YfdaUe74bgxzlDR1S188jXIJZQj981StDN6YfBNOetz0JVYt8RRs",
+    "fontawesome-webfont-RJ6LE7IU.ttf": "sha384-arWNUkFcwgK/p/bP6IcquY+ZOXqnmOVkdFBJpkkKX7ldohEAUno5hxI+lm4tn4Cm",
+    "fontawesome-webfont-Z4ARLA73.woff": "sha384-miAIzLueFC2a1i22Q520oFQwc/N2wtaYe93QyrKYlj5f0T0+DkQEpMs7S+MvkTW/",
+    "fuji.webp": "sha384-dPwiSm6VguBX9J9rfbT7weauOqnBE8JL7K9sFK6vCDRruHbIoqV3a2PHKG6rl5qp",
+    "lake.webp": "sha384-FnFudPRoMbn08u+dfHGpDHd3yPZS1TqQEXoJO82lfqbzw/4hCyu9HqEE1HTOVuE5",
+    "part-JFIFNKTN.js": "sha384-8xi9BIbnv8knPEwNVYjGjUooHPHbEJavoQn0qAtWdMI/lKdTF1aGFFm8JNa8AaIp",
+    "part-JLBVXJU5.js": "sha384-lYf193U56UKpiFcaKXZhNVVu4OR8zpeL0tr16SfZx7Htmt3utWCiYgBpP9thPaQQ",
+    "part-KE7MNOZJ.js": "sha384-+g6ZPerSpJjhYuz6sQIFmtUxXCiOtobqOYyTlmuOSX2e53L0Ku5TfPBkPSSF5x6T",
+    "part-M5OTRVNL.js": "sha384-aVfm8eInmZ34WEQu/NYwMritKJcI6y/s9d30riauOssa2aFeKtv90snS8Nqzi+jm",
+    "part-WEYQ4BXG.js": "sha384-v52v60U/TZZ21VzcHERL1F5ptTW2XRdA67d4XpuQqRemTf+AXQLYTg1U3x/yrQS/",
+    "style.css": "sha384-y9ZiF+q+wkqtOxBmhGd4JsuA9z5CD9FpgAYUSDLaOa3j8NWJYSluuSKh6WXmjZbY"
+  }
+}
