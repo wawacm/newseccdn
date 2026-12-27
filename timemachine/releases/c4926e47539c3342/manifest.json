@@ -1,0 +1,64 @@
+{
+  "repository": "wawacm/newseccdn",
+  "baseUrl": "https://newcdnjs.wawacm.com/timemachine",
+  "release": "c4926e47539c3342",
+  "releaseUrl": "https://newcdnjs.wawacm.com/timemachine/releases/c4926e47539c3342/",
+  "compression": "binary assets unchanged",
+  "files": [
+    {
+      "path": "mark.svg",
+      "bytes": 294,
+      "sha256": "32e75866239ab219c36ea60832c74c4ef0b743c1e5e1913f9bfd1ea0d5d1ff8d"
+    },
+    {
+      "path": "app.css",
+      "bytes": 18761,
+      "sha256": "a8f4f2b5871a9b47c102dbf982ad77e7e7b60423d37f6e6701aac756b075f0a8"
+    },
+    {
+      "path": "app.js",
+      "bytes": 100379,
+      "sha256": "bf9d8f8327e1144ac14856b2e12ebc44ea567e6595ef6ddcf23e05ac77baab60"
+    },
+    {
+      "path": "rc.js",
+      "bytes": 7838,
+      "sha256": "d6b1bf27a9681f97fe85d7d0311c100097a0e86a127b35d294822a0e2d665faf"
+    },
+    {
+      "path": "home.js",
+      "bytes": 1830,
+      "sha256": "d742efe6a8086e8dc48cab853291ab21ecc90c7a224f6add6ccee8695d5e877f"
+    },
+    {
+      "path": "home.css",
+      "bytes": 4972,
+      "sha256": "02acc1ae94de2d8efb01d505cc943116f1fd3e1e3eee6e34276bd38ef2e8e9ba"
+    },
+    {
+      "path": "demo/before.jpg",
+      "bytes": 84344,
+      "sha256": "dac9784729e9deb3634d0430216ba4ce10452b7afcb0d1345994a61d595e9076"
+    },
+    {
+      "path": "demo/after.jpg",
+      "bytes": 82020,
+      "sha256": "1c09283bfb625a3e8d32521175ba84e35dd9fe33699acd178cddd7b4541336a5"
+    },
+    {
+      "path": "demo/timeline.jpg",
+      "bytes": 80151,
+      "sha256": "7b5af5c67f72d8d607da7ce22900990f433e39bff5e841f379aae24c84cea812"
+    },
+    {
+      "path": "demo/pixels.jpg",
+      "bytes": 79010,
+      "sha256": "53570ebfb07ca871a49963938d469ac49a54d20227aaa1183fe9e3ca863905ae"
+    },
+    {
+      "path": "demo/words.jpg",
+      "bytes": 44956,
+      "sha256": "926399f3e31b3097f890414fa479f8b9d60de92b058675ea3c3084aa54524f09"
+    }
+  ]
+}
