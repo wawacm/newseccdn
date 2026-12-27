@@ -1,0 +1,96 @@
+'use strict'
+;(()=>{
+ const {base,hash,scripts,css,home,handoff,firstPage}=JSON.parse(document.currentScript.dataset.release)
+ const assets=window.VoteAssets={base,hash}
+ const version='?v='+base.split('/').at(-2)
+ // No speculative identities or session creation. This request starts on navigation only.
+ function begin(){
+  const u=new URL(location.href),q=u.searchParams,board=Number(q.get('board')||0)
+  const view=q.get('view')||'board'
+  const initial=firstPage&&u.pathname==='/'&&board>0&&['board','road','changes'].includes(view)&&
+   [...q.keys()].every(k=>k==='board'||k==='view')?view:''
+  const url='/api/boot?'+new URLSearchParams({board,...(initial?{initial}:{}),...(u.pathname==='/embed'?{embed:1}:{})})
+  const signal=AbortSignal.timeout(12000)
+  const response=fetch(url,{credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'},signal})
+  response.catch(()=>{})
+  assets.boot={url,response,signal,initial}
+ }
+ if(css&&!home)begin()
+ function imageFallback(el){
+  if(!(el instanceof HTMLImageElement)||!el.src.startsWith(base))return
+  const file=el.src.slice(base.length)
+  if(Object.hasOwn(hash,file))el.src='/'+file
+ }
+ document.addEventListener('error',e=>imageFallback(e.target),true)
+ for(const el of document.images)if(el.complete&&!el.naturalWidth)imageFallback(el)
+ const styles=(name,welcome=false)=>new Promise((resolve,reject)=>{
+  if(!name)return resolve()
+  const link=document.createElement('link')
+  if(welcome)link.id='welcome-style'
+  link.rel='stylesheet';link.crossOrigin='anonymous';link.integrity=hash[name]
+  const fallback=()=>{
+   clearTimeout(timer)
+   link.onerror=()=>reject(Error('无法加载样式'))
+   link.href='/'+name
+  }
+  const timer=setTimeout(fallback,1800)
+  link.onload=()=>{clearTimeout(timer);document.getElementById('first-frame')?.remove();resolve()}
+  link.onerror=fallback
+  link.href=base+name;document.head.append(link)
+ })
+ const load=(name,local=false)=>new Promise((resolve,reject)=>{
+  const s=document.createElement('script')
+  s.integrity=hash[name];s.crossOrigin='anonymous'
+  s.async=false;s.onload=resolve;s.onerror=()=>{s.remove();if(local)reject(Error('请刷新页面'));else load(name,true).then(resolve,reject)}
+  s.src=(local?'/':base)+name
+  document.head.append(s)
+ })
+ window.voteLoad=load
+ function retry(box,text){
+  if(!box?.isConnected)return
+  const btn=document.createElement('button')
+  btn.type='button';btn.textContent='重试';btn.onclick=()=>location.reload()
+  box.replaceChildren(text,btn)
+ }
+ function watch(){
+  const box=document.querySelector('#app .initial')
+  if(box)setTimeout(()=>retry(box,'加载较慢，可继续等待或重试'),4000)
+ }
+ async function enter(href){
+  // Switch only the home page's three explicit links. Back still opens the original document.
+  const template=document.getElementById('vote-shell')
+  if(!template||!handoff){location.assign(href);return}
+  const back=()=>location.reload()
+  history.pushState({},'',href)
+  window.addEventListener('popstate',back,{once:true})
+  begin()
+  document.body.replaceChildren(template.content.cloneNode(true))
+  const stage=document.querySelector('#app .initial')
+  stage.style.cssText='min-height:70vh;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center'
+  stage.querySelector('[role=status]').textContent=href.includes('view=road')?'正在加载路线图…':href.includes('view=changes')?'正在加载更新日志…':'正在加载反馈…'
+  const jump=document.querySelector('.skip')
+  if(jump)jump.hidden=true
+  document.getElementById('welcome-style')?.remove()
+  document.getElementById('first-frame')?.remove()
+  document.title='回声 · 产品反馈'
+  window.scrollTo(0,0)
+  watch()
+  try{
+   await styles('app.css'+version)
+   if(jump)jump.hidden=false
+   await load('icons.js'+version)
+   await load('app.js'+version)
+  }catch{retry(document.querySelector('#app .initial'),'资源加载失败')}
+  finally{window.removeEventListener('popstate',back)}
+ }
+ if(home&&handoff)window.voteEnter=enter
+ document.addEventListener('DOMContentLoaded',async()=>{
+  try{
+   if(!home)watch()
+   const ready=styles(css,home)
+   if(home)ready.catch(()=>{})
+   else await ready
+   for(const name of scripts)await load(name)
+  }catch{retry(document.querySelector('.initial'),'资源加载失败')}
+ },{once:true})
+})()
