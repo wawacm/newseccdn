@@ -1,0 +1,25 @@
+{
+  "repository": "wawacm/newseccdn",
+  "release": "9002d195d61929cf",
+  "base": "https://newcdnjs.wawacm.com/sheets/releases/9002d195d61929cf/",
+  "files": [
+    {
+      "name": "app-5WA4TFEE.js",
+      "bytes": 204493,
+      "sha256": "913ab6b8bc407320dd3d406d3ab38083b5e01d0425f4a81c0bcf977f123653f3",
+      "sri": "sha384-+K0YjP4LnbyH7+Lc4MhbCzAgWMPjrcLsb8yRm69bNT3Ek/wieqj7BmlyvMQEYtFh"
+    },
+    {
+      "name": "app-OW4TDQHU.css",
+      "bytes": 33578,
+      "sha256": "448be69c2be7c1d3114d179b8a87ee445c4e066be2aa3097fd36a71ff86d189a",
+      "sri": "sha384-I7mEG874nXRJNUsr6t8zK85QXWnzGMS2mwBOBGnmukY1KpwNQov8bG+7YeZWYBcQ"
+    },
+    {
+      "name": "calc-HDRTSIJ3.js",
+      "bytes": 813768,
+      "sha256": "ff17f3a5e591fb3012955fe9e765928ec1e9c7edffc6044c81bac94b605cd4ff",
+      "sri": "sha384-Xrvh/klSHwoV7Y7PE1qRyFoqfI8Q6eECtTw5OAc5J5oaxB59YIXoGnHPh6Ii8Rj9"
+    }
+  ]
+}
