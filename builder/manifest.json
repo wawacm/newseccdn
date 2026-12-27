@@ -1,7 +1,7 @@
 {
-  "release": "11425ce66f6c57fe",
+  "release": "089452de96bdec8a",
   "integrity": {
-    "app.js": "sha384-Jb6MM4RXrbyi3YU12lfXKrymQwFsyAbN5HcjBlK4/ZRqZmOIuHykQW6h8IV4mEbA",
+    "app.js": "sha384-m7IxeEEC0Bxo6GZj/QgRDFe7CuB7IizZvTx9b+zwFJvVU7nkF0SROXKgZsZhTwVn",
     "bay.webp": "sha384-6NxXcVPM5nnpFhQ2YBubv7mYZsFVIy48QKoD4N4XrrNnlMDjgKvUiymAk5JVVgy+",
     "craft.webp": "sha384-e2OoSkWT8YgMl56ivyMaRd0RTcdAHVc2fW1eh3LzjFS+YHRrYYsieauhTB41wViu",
     "fontawesome-webfont-3KIJVIEY.svg": "sha384-cpmd2Pb8rcQw0Rb0JqVxqpRf1aPgEYmq/SvC4aU562SjUEQ+KClejtxnrYLwTOI1",
@@ -11,14 +11,20 @@
     "fontawesome-webfont-Z4ARLA73.woff": "sha384-miAIzLueFC2a1i22Q520oFQwc/N2wtaYe93QyrKYlj5f0T0+DkQEpMs7S+MvkTW/",
     "fuji.webp": "sha384-dPwiSm6VguBX9J9rfbT7weauOqnBE8JL7K9sFK6vCDRruHbIoqV3a2PHKG6rl5qp",
     "lake.webp": "sha384-FnFudPRoMbn08u+dfHGpDHd3yPZS1TqQEXoJO82lfqbzw/4hCyu9HqEE1HTOVuE5",
-    "part-2TQG3LFN.js": "sha384-MXNObfXmXCCboE7Pxs402tXs1fj3o2Wsaso79rck8q9HH8vN8neup40LO2Ia1YDW",
-    "part-D3BMFOUE.js": "sha384-LBB1VtefrhoUCuoniB2b8bIMq4OG7KTWbAxyDEc1HB52tn9/LvVJnxax3cOgfiy4",
-    "part-DBXK6QMG.js": "sha384-7ukw44J5rQ8t0eML05PmPrMyDk3wo/a29fdf3iOMnn2oLQKeb7NiVDeedNtPfNRL",
-    "part-JWUZ7I3Y.js": "sha384-CTROuWORUfFPbMG1BKzQSSg487Sneq6MtEPjdw0mEADfAkMPdNV8hUPbuh4+XhJR",
-    "part-KPY7NRQB.js": "sha384-joBMLA+PzNPSbf3rbbX9fsChiVYj+FZBZodGwKoKqLHApITq9vJWp5Y2ul8zeQWR",
-    "part-LSLUA57B.js": "sha384-1F95aSzcNrC3+4g15NS9PSuu1naQyR69CMxKUW9gBcT3hW1NtJCjZjTCcWS81S82",
-    "part-OTTWRVDU.js": "sha384-mCxBnqF/WTLAIPTDpXPoFKAG0SSTWA4lokco/Fr9ND/UUCsxVg+QNf5EgPogjxqp",
-    "part-S3WJWJOX.js": "sha384-HzLPrgfAicvYR7LIX80DXb4Ukb5ELssD6L/FyaYz47sdUWRoD5xy6OdiopQGUeNX",
-    "style.css": "sha384-FpUTC1+KNXV8Q9nN8sm5S9Rm0Dzhtr9fc8WJ017+KYEkHou+sr6cT2+vrSekQdsE"
+    "part-2BO4U5X5.js": "sha384-k28HAAbMnXRybnph5Pex7uMz5TPl62NhWbhOtn9kqYs1jKsHgqfJek8d3dGMgEfU",
+    "part-4P2GXIHG.js": "sha384-9ms7xhQQFdlbNqbt9oF+Sqtx+VJcPjf/ZkZ9mW5vXkm11eBrkj7xs4q752zLUmVA",
+    "part-64DNXCHU.js": "sha384-K0gxSa2t8v2ORHfWbfd8pUwFfBXuFuRXBzq+MhWSHGDKYk1tatv4csdexWRSY8Ga",
+    "part-AYHZPDM5.js": "sha384-p51L4Eb9gr1HFpwXV03ulndimfbxV9NpvX6zh9JfKrOU2yMxY55Ef8/+uCbwahcZ",
+    "part-BDJOWEBZ.js": "sha384-x11008G+klnV7rW1Ug7pDywgXU9+3oeGH2RmY/N8B2bDX3ng2ZA38B6eGK3GnRih",
+    "part-E27WUU22.js": "sha384-eofiglB0Nv1UFLshlnsBeTcOJcxl2/FDAAkExd6y8FKHoMLyc2hV/omySq/OMG+g",
+    "part-FEVT7CTZ.js": "sha384-U88X1p6Qe+V+uP+TNNRBE+CTieYoSQTl0Arqh37c0/ULuEE3XHIM6HwVinFBfFQh",
+    "part-GD6R4FDR.js": "sha384-5QVze2c15IPsb3iRzbqJUNBsdkN6d596jqsw+I9oaRrOoYlBTd+tatYwkYKznvaC",
+    "part-QESNDKYO.js": "sha384-HEQgoD//wozw2JuPpbb8MvMhGeqJxSQ67nIkchi8R8GuSU9OgAFTnnBfPUiet71V",
+    "part-RQI2XQYN.js": "sha384-Xayrex8cINmn04ASUHhy/Rm8bRMvtfI+BJIxUInhg7GZ4bCqb+nQc3Kvct2e7/oj",
+    "part-TKJMBWXC.js": "sha384-YRZXhauonY619ElMHTBWuHCBU3XXV+ZC95lbYvDFHjOcQSkGHFLHv3GHLwu49KR5",
+    "part-UFUFWVYX.js": "sha384-Jz0152FhZOMu2GFcPxfcbuGc4RZn83OeNgRis4jfmwdG/CpcGvzJeiy9NPT0+HHF",
+    "part-UTC5N7E4.js": "sha384-j+9gUWMjrMb8squ2PgoGvj+JwaW/NFyQSpOWp0wxiQZlcyjzqVAFXDtFlkNUpMc0",
+    "part-VMIRVVN3.js": "sha384-VM6SrwR8f3OTVlN4BTOYSoaxvVPGgtMjnac7VpNDxaQm7xKqioHu641nAakcjVWm",
+    "style.css": "sha384-3T+nYcww4VRgq+mgh5uwbFByHxAXhFTQmLzLc6LZrK5XB2xWGgFNgxY9+yKFM6CM"
   }
 }
