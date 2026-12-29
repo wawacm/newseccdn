@@ -1,0 +1,125 @@
+.dialog.trip-gallery,.dialog.route-detail,.dialog.map-editor{width:800rem;gap:14rem;padding:23rem 28rem 25rem}
+.trip-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14rem}
+.trip-card{height:151rem;border-radius:18rem;isolation:isolate;overflow:hidden;display:flex;align-items:flex-start;flex-direction:column;justify-content:space-between;color:white;padding:13rem;background-size:202% 202%;box-shadow:inset 0 0 0 2rem #7d482866,0 3rem #83583533}
+.trip-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#292033d6,transparent 67%)}
+.trip-card span{background:#1f3636dd;padding:6rem 10rem;border-radius:10rem;font-size:16rem}
+.trip-card b,.draft-heading,.draft-heading b,.draft-item,.trip-list>div,.trip-caption,.editor-top,.zone-tabs,.bench-foot,.toolbox label,.bench-switches{display:flex;align-items:center}
+.trip-card b{width:100%;justify-content:space-between;font-size:21rem;text-shadow:0 2rem 3rem #281407}
+.trip-caption{justify-content:center;gap:8rem;font-size:17rem;color:#376052}
+.trip-caption .ico{fill:#81cc81}
+.draft-heading,.draft-item,.toolbox label{justify-content:space-between}
+.draft-heading{border-top:2rem dashed #e6c79f;padding-top:12rem}
+.draft-heading b{font-size:21rem;gap:9rem}
+.draft-heading .btn{font-size:17rem;min-height:45rem}
+.draft-list{overflow-y:auto;max-height:147rem;touch-action:pan-y}
+.draft-list p{padding:13rem 3rem}
+.draft-item{gap:10rem;background:#f8eedf;border-radius:11rem;padding:3rem 12rem;margin-bottom:6rem}
+.draft-item button{min-height:42rem;padding:0 10rem;font-size:17rem}
+.draft-item small{margin-right:auto;color:#956a45}
+.draft-item .draft-name{color:#1e674f;font-weight:800;font-size:19rem}
+.draft-item .ico{height:17rem;width:17rem}
+.dialog.route-detail{width:720rem}
+.trip-list{display:grid;gap:6rem}
+.trip-list>div{gap:15rem;text-align:left;font-size:17rem;background:#f4ebdc;border-radius:11rem;padding:6rem 13rem 6rem 6rem}
+.trip-list b{font-size:19rem}
+.trip-list em{margin-left:auto;background:#d5ebcd;border-radius:8rem;padding:4rem 9rem;color:#2a5d40;font-style:normal}
+.dialog.map-editor{width:1090rem;gap:12rem;padding:20rem 25rem}
+.map-editor>h2{display:none}
+.editor-top{gap:12rem}
+.edit-back{font-size:18rem;min-height:48rem;white-space:nowrap;padding:0 5rem}
+#draft-name{width:275rem;font-size:20rem;height:47rem}
+.zone-tabs{margin-left:auto;gap:6rem}
+.zone-tabs button,.tool-grid button,.bench-switches button{background:#f8ecd7;box-shadow:inset 0 0 0 1.6rem #dabe95,0 2rem #dabd93;min-width:45rem;height:45rem;font-size:18rem;padding:0 10rem;border-radius:10rem}
+.zone-tabs .rm-zone{font-size:16rem;color:#953723}
+.zone-tabs .ico{width:16rem;fill:#e3b253}
+.map-editor button.cur,.map-editor button[aria-pressed=true]{background:#256e60;color:white;box-shadow:inset 0 0 0 2rem #235e49,0 2rem #1d4c3e}
+.bench{display:grid;grid-template-columns:660rem 1fr;gap:20rem}
+.draft-stage{overflow:hidden;background:#24575b;border-radius:15rem;position:relative;align-self:center}
+#draft-board{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+#tool-note{color:#fffdf0;font-size:17rem;min-height:33rem;display:flex;align-items:center;justify-content:center}
+.toolbox{display:flex;gap:11rem;flex-direction:column;justify-content:space-between;padding:2rem 0}
+.tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9rem}
+.tool-grid button{font-size:18rem;padding:0 4rem;gap:3rem}
+.tool-grid .ico{width:15rem}
+.toolbox label{font-size:18rem;color:#75401d}
+.toolbox select{width:215rem;height:46rem;min-height:0;border-radius:10rem;padding:5rem 9rem;border:2rem solid #d6ae75;font:inherit;color:#623b27;background:#fff}
+.bench-switches{gap:11rem}
+.bench-switches button{flex:auto;font-size:16rem}
+.bench-foot{gap:12rem}
+.bench-foot b{text-align:left;font-size:17rem;margin-right:auto;color:#287258}
+.bench-foot b.bad{color:#a33421}
+.bench-foot .btn{min-height:50rem;font-size:18rem}
+.bench-foot .btn:disabled{opacity:.49}
+
+
+/* A full-game canvas. The toolbar stays inside the fitted, rotated game viewport. */
+.shade:has(.road-editor){display:block}
+.dialog.road-editor{isolation:isolate;width:100%;max-width:none;height:100%;max-height:none;overflow:hidden;background:#a9d6da;border:0;box-shadow:none;border-radius:0;padding:0;gap:0;animation:none;touch-action:none}
+.road-editor>h2{display:none}
+.road-editor #draft-board{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.road-top,.road-seek,.road-ops,.road-rack,.road-groups,#road-items,.road-select{display:flex;align-items:center}
+.road-top,.road-rack{position:absolute;left:0;right:0;gap:13rem;background:#fff9ecf7;color:#693a22}
+.road-top{top:0;min-height:68rem;padding:8rem 22rem 10rem;border-bottom:3rem solid #784625;box-shadow:0 4rem 0 #61361330}
+.road-editor #draft-name{width:205rem;height:44rem;min-width:0;border-color:#d5ac78;padding:6rem 10rem;font-size:20rem;text-align:left}
+.road-top button,.road-rack button{white-space:nowrap;min-height:45rem;font-weight:800}
+.road-back{font-size:18rem;padding:0 6rem}
+.road-ops{gap:7rem}
+.road-ops button,.road-groups button{padding:0 12rem;border-radius:12rem;background:#f6e3c4;box-shadow:0 2rem #cb9b64}
+.road-ops button{height:44rem;width:45rem}
+.road-ops [data-act=wbRedo] .ico{transform:scaleX(-1)}
+.road-ops button[disabled],.road-top .btn[disabled]{opacity:.42}
+.road-editor button[aria-pressed=true]{background:#236959;color:#fff9dc;box-shadow:inset 0 2rem #489b83,0 3rem #174535}
+.road-top .btn{font-size:18rem;min-width:106rem;padding:6rem 17rem}
+.road-top .btn.test-road{background:#247761;border-color:#17543f;box-shadow:inset 0 2rem #5faa8b,0 3rem #124c3b;text-shadow:0 1rem #124c3b}
+.road-top .dirty::after{content:'';position:absolute;top:-4rem;right:-4rem;width:12rem;height:12rem;background:#f56636;border-radius:50%;border:2rem solid #fff3dc}
+#wbStats{flex:1;font-weight:700;color:#825c3c;font-size:17rem;white-space:nowrap}
+.road-seek,#wbHint,.road-pan{position:absolute;background:#153d38df;color:#fffbe7;border:2rem solid #fff9daed;box-shadow:0 3rem 0 #34282355}
+.road-seek{top:13.6%;left:21rem;border-radius:15rem;gap:4rem;padding:1rem 9rem 1rem 4rem}
+.road-seek button{width:41rem;height:42rem}
+#roadPos{margin:0;width:168rem;height:36rem;padding:0;accent-color:#fcbd58;cursor:pointer}
+#roadIndex{font-variant-numeric:tabular-nums;font-size:16rem;min-width:92rem}
+#wbHint{top:13.6%;right:21rem;max-width:62%;font-size:18rem;border-radius:15rem;padding:10rem 17rem;pointer-events:none}
+#wbHint.warn{background:#903321}
+.road-pan{width:55rem;height:75rem;border-radius:19rem;top:39%;font-size:30rem;touch-action:none}
+.road-pan.west{left:15rem}.road-pan.east{right:15rem}.road-pan:disabled{opacity:.36}
+.road-rack{bottom:0;height:19%;min-height:102rem;max-height:139rem;gap:14rem;padding:10rem 20rem 12rem;border-top:4rem solid #874525;box-shadow:inset 0 4rem #f4c27e}
+.road-groups{gap:7rem;padding-right:14rem;border-right:2rem dashed #d4ab79}
+.road-groups button{font-size:18rem;min-width:58rem;padding:0 10rem;height:58rem}
+#road-items{gap:8rem;flex:1;justify-content:center}
+.road-editor .brush{flex-direction:column;gap:4rem;flex:1;max-width:108rem;min-width:0;height:77rem;padding:5rem 4rem;font-size:17rem;background:#fffcf2;box-shadow:inset 0 0 0 2rem #e2bd8a,0 3rem #d8b489;border-radius:13rem}
+.road-editor .brush .ico{height:32rem;width:32rem;color:#2d7b67;stroke-width:2.2}
+.road-editor .brush-save .ico,.road-editor .brush-leaf .ico{color:#ba7320;fill:#ffd759}
+.road-editor .brush-rock .ico,.road-editor .brush-thorn .ico,.road-editor .brush-pit .ico{color:#c65632}
+.road-editor .brush[aria-pressed=true] .ico{color:#ffde7d}
+.road-editor .brush-erase{flex:0 0 73rem;color:#944530}
+.road-editor .brush-erase .ico{color:inherit}
+.road-select{flex-direction:column;gap:6rem}
+.road-select select{font:inherit;font-size:17rem;line-height:1.1;color:#70412c;background:#fffcf4;border:2rem solid #d6b284;border-radius:10rem;width:102rem;height:38rem;padding:2rem 6rem}
+
+
+.draft-choices{display:flex;align-items:center;gap:12rem}
+.road-editor #draft-name{font-size:max(16px,19rem)}
+
+/* Let the native picker receive the touch directly, even in iOS fullscreen. */
+.map-import{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+.map-import:focus-within{outline:3rem solid #148bca;outline-offset:4rem}
+#map-file{position:absolute;inset:0;width:100%;height:100%;padding:0;opacity:0;cursor:pointer}
+.draft-item button{white-space:nowrap}
+.draft-item .draft-name{min-width:0;overflow:hidden;justify-content:flex-start}
+.draft-item small{flex:none;white-space:nowrap}
+.draft-item .map-export{background:#d2ead4;color:#205941;border-radius:9rem;min-width:72rem}
+.dialog.file-preview{width:510rem;gap:10rem;padding:20rem 26rem 24rem}
+#file-preview{display:block;width:100%;height:auto;aspect-ratio:2;border-radius:14rem;background:#9ad0d2}
+.file-preview p{color:#286753;margin-bottom:5rem}
+
+/* Save flags and the native picker choose the same practice interval. */
+.drill-pick{position:absolute;display:flex;align-items:center;left:50%;top:13.6%;transform:translateX(-50%);height:48rem;background:#fff9ea;color:#5a371d;border:2rem solid #744629;box-shadow:0 3rem #56331065;border-radius:15rem;padding:3rem 4rem 3rem 10rem;gap:5rem}
+.drill-pick>.ico{color:#297461;fill:#95cd7a;width:21rem}
+#drill-from{font:inherit;font-size:17rem;color:inherit;background:transparent;border:0;min-width:124rem;max-width:206rem;height:40rem;cursor:pointer;outline-offset:-2rem}
+.run-section{font-size:17rem;white-space:nowrap;min-height:38rem;min-width:98rem;padding:0 12rem;border-radius:10rem;color:#fffdf0;background:#22755c;box-shadow:inset 0 2rem #539b77,0 2rem #124535}
+.drill-pick.locked .run-section{background:#86522f;box-shadow:none}
+.road-editor:has(.drill-pick) #wbHint{max-width:30%;font-size:16rem;line-height:1.35;padding:10rem 13rem}
+.road-editor:has(.drill-pick) .road-seek{max-width:32%}
+.road-editor:has(.drill-pick) #roadPos{min-width:56rem;flex:1}
+.road-editor:has(.drill-pick) #roadIndex{white-space:nowrap;font-size:15rem;flex-shrink:0}
+.road-editor[aria-busy=true] .run-section{background:#705333;box-shadow:none}

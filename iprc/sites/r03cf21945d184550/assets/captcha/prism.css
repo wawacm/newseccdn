@@ -1,0 +1,103 @@
+/* Same-origin styles used exclusively by the public demo. */
+/* The claw shell is scaled down on phones. Increase only the target prompt in /verify/test. */
+.rc-preview .rc-machine-box .cc-prompt .clawcap-sub:has(em) {
+  font-size:21px; line-height:1.35; font-weight:550; color:var(--apple-text);
+}
+.rc-preview .rc-machine-box .clawcap-sub em { font-weight:750; white-space:nowrap }
+.rc-preview .rc-machine-box .clawcap-sub-toy { width:1.25em; height:1.25em; vertical-align:-.26em }
+@media (max-width:420px) {
+  .rc-preview .rc-machine-box .cc-prompt .clawcap-sub:has(em) { font-size:23px }
+}
+.rc-preview .aura-modal[lang=en] .cc-prompt .clawcap-sub:has(em) { font-size:19px }
+#prism { margin-top:18px; position:relative }
+#prism h2 { font-size:17px; font-weight:600; margin-bottom:12px; line-height:1.4 }
+.prism-menu { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 10px }
+.prism-menu button {
+  background:transparent; padding:0; min-width:0; font:inherit; font-weight:500;
+  color:var(--apple-text); line-height:1.4; cursor:pointer;
+}
+.prism-menu button::before {
+  content:""; display:block; width:100%; aspect-ratio:3/2; border-radius:10px; margin-bottom:6px;
+  background-image:url(prism-samples.png?v=4); background-size:300% 400%; background-repeat:no-repeat;
+  background-position:var(--x,0%) var(--y,0%);
+}
+.prism-menu button:nth-child(3n+2) { --x:50% }
+.prism-menu button:nth-child(3n) { --x:100% }
+.prism-menu button:nth-child(n+4) { --y:33.33333% }
+.prism-menu button:nth-child(n+7) { --y:66.66667% }
+.prism-menu button:nth-child(n+10) { --y:100% }
+.prism-menu button:hover { color:var(--apple-blue) }
+#prism-dialog {
+  width:min(408px,calc(100% - 24px)); max-height:calc(100dvh - 24px); margin:auto;
+  padding:18px 22px 22px; border:0; border-radius:20px; background:var(--apple-surface);
+  color:var(--apple-text); overscroll-behavior:contain;
+}
+#prism-dialog::backdrop { background:rgba(11,24,43,.45) }
+#prism-dialog.interactive { width:min(514px,calc(100% - 24px)) }
+#prism-dialog.interactive #prism-prompt { margin:2px 0 12px }
+#prism-dialog.interactive #prism-status { margin:9px 0; min-height:21px }
+#prism-module { min-height:260px }
+@media (max-height:670px) {
+  #prism-dialog.interactive { padding-block:6px 12px }
+  #prism-dialog.interactive #prism-prompt { margin:0 0 8px; font-size:15px; line-height:1.35 }
+  #prism-dialog.interactive #prism-status { margin:6px 0; font-size:13px }
+}
+#prism-dialog [hidden] { display:none }
+#prism-dialog header { display:flex; align-items:center; justify-content:space-between }
+#prism-dialog h2 { font-size:21px; font-weight:650 }
+#prism-dialog button { min-height:44px; touch-action:manipulation }
+#prism-dialog #prism-close {
+  background:transparent; width:44px; display:grid; place-items:center;
+  color:var(--apple-subtext); margin-right:-10px; padding:0;
+}
+#prism-close svg { box-sizing:content-box; padding:6px; background:var(--apple-surface-muted); border-radius:50% }
+#prism-dialog #prism-prompt { font-size:16px; line-height:1.5; margin:4px 0 16px }
+#prism-board {
+  position:relative; isolation:isolate; overflow:hidden; border-radius:13px; aspect-ratio:3/2;
+  background:var(--apple-surface-muted); user-select:none; -webkit-user-select:none;
+}
+#prism-board img { position:absolute; width:100%; height:auto; inset:0; pointer-events:none }
+#prism-cells { position:absolute; inset:0; display:grid }
+#prism-board[data-type="bearing-dock"] #prism-cells { inset:20% 3.3333% 0 16.6667% }
+#prism-board:is([data-type="keyed-coupler"],[data-type="mirror-foundry"]) #prism-cells { top:49% }
+#prism-board[data-type="archive-core-gap"] #prism-cells { left:50% }
+#prism-dialog #prism-cells button {
+  position:relative; background:transparent; padding:0; margin:0; border:0; border-radius:10px;
+  min-height:0; min-width:0; -webkit-tap-highlight-color:transparent; transform:none;
+}
+#prism-dialog #prism-cells button:disabled { opacity:1; cursor:default }
+#prism-dialog #prism-cells button:focus-visible { outline:3px dashed white; outline-offset:-8px }
+#prism-dialog #prism-cells button[aria-pressed="true"] {
+  background:rgba(0,119,255,.12); border:3px solid #1689ff;
+  outline:2px solid white; outline-offset:-5px;
+}
+#prism-cells button[aria-pressed="true"]::before {
+  content:""; position:absolute; top:0; right:0; width:21px; height:21px;
+  border-radius:50%; background:var(--apple-blue);
+}
+#prism-cells button[aria-pressed="true"]::after {
+  content:""; position:absolute; top:4px; right:8px; width:5px; height:9px;
+  transform:rotate(45deg); border:solid white; border-width:0 2px 2px 0;
+}
+@media (hover:hover) {
+  #prism-dialog #prism-cells button:not(:disabled):hover { background:rgba(255,255,255,.13) }
+}
+#prism-views { margin-top:12px; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr) }
+#prism-views button { flex:1; font-size:15px; padding:6px; min-height:42px }
+#prism-numbers { display:flex; gap:6px; margin-top:12px }
+#prism-numbers button { flex:1; min-width:0; font-size:18px; font-weight:600; padding:6px }
+#prism-numbers button[aria-pressed="true"] { background:var(--apple-blue); color:white }
+#prism-numbers button:disabled { opacity:1; cursor:default }
+#prism-dialog #prism-status { color:#575c64; margin:12px 0; text-align:center; font-size:14px }
+#prism-dialog #prism-status[data-state="error"] { color:#b83232 }
+#prism-dialog #prism-status[data-state="success"] { color:#087849; font-weight:600 }
+#prism-dialog.interactive #prism-status:empty { display:none }
+#prism-module:not([hidden]) { margin-bottom:10px }
+.prism-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+#prism-dialog .prism-actions button { font-size:16px; padding:10px 6px }
+#prism-dialog .prism-actions button:disabled { cursor:default; opacity:.5 }
+@media (max-width:380px) {
+  .prism-menu { gap:12px 6px }
+  .prism-menu button { font-size:13px }
+  #prism-dialog { padding:12px 14px 16px }
+}
