@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>WawaCloud AI - POP ART Gallery</title>
+    <link rel="stylesheet" href="https://newcdnjs.wawacm.com/AI/releases/20261108-static-dda54bbfbbd6/assets/css/pop-art.css?v=6d0d5b1e2ae8" onerror="this.onerror=null;this.href='assets/css/pop-art.css'">
+    <link rel="stylesheet" href="https://newcdnjs.wawacm.com/AI/releases/20261224-composer-tools-9b91a860549e/assets/css/pop-art-chat.css?v=c8e9866a3180" onerror="this.onerror=null;this.href='assets/css/pop-art-chat.css'">
+
+    <!-- CDN 动态加载脚本 - 根据地区选择 CDN -->
+    <script>
+        (function () {
+            // 检测是否为中国大陆用户
+            function isChinaMainland() {
+                const lang = navigator.language || navigator.userLanguage || '';
+                const isSimplifiedChinese = lang.toLowerCase() === 'zh-cn' || lang.toLowerCase() === 'zh-hans';
+
+                // 检测时区是否为中国 (UTC+8)
+                const offset = new Date().getTimezoneOffset();
+                const isChinaTimezone = offset === -480; // UTC+8
+
+                return isSimplifiedChinese && isChinaTimezone;
+            }
+
+            const useChinaCDN = isChinaMainland();
+            const cdnBase = useChinaCDN
+                ? 'https://cdn.staticfile.net'
+                : 'https://cdn.jsdelivr.net/npm';
+
+            // 存储 CDN 基础路径供后续使用
+            window.CDN_BASE = cdnBase;
+            window.IS_CHINA_CDN = useChinaCDN;
+
+            // 加载 Font Awesome CSS
+            const faCSS = document.createElement('link');
+            faCSS.rel = 'stylesheet';
+            faCSS.href = useChinaCDN
+                ? 'https://cdn.staticfile.net/font-awesome/6.0.0/css/all.min.css'
+                : 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css';
+            document.head.appendChild(faCSS);
+        })();
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Ben-Day 点阵背景 (轻微) */
+        .bg-dots-light {
+            background-image: radial-gradient(#000000 10%, transparent 11%), radial-gradient(#000000 10%, transparent 11%);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            opacity: 0.04;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* 黑色边框变量 */
+        :root {
+            --pop-black: #000000;
+        }
+
+        /* 移动端侧边栏遮罩层 */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 400;
+            pointer-events: none;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body class="chat-body">
+    <!-- Ben-Day点阵背景 -->
+    <div class="bg-dots-light"></div>
+
+    <!-- 动态粒子背景 -->
+    <div class="particles-bg" id="particlesBg"></div>
+
+    <!-- 聊天页面 -->
+    <div id="chatPage" class="chat-page">
+        <div class="chat-container">
+            <!-- 移动端侧边栏遮罩 (必须在sidebar之前，同一个stacking context) -->
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+            <!-- 侧边栏 -->
+            <aside class="sidebar" id="sidebar">
+                <!-- 侧边栏头部 -->
+                <div class="sidebar-header">
+                    <div class="sidebar-title">
+                        <span class="title-icon">💬</span>
+                        <h3>聊天记录</h3>
+                    </div>
+                    <button id="newChatBtn" class="btn-icon-pop" title="新对话">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <!-- 模型选择器 -->
+                <div class="model-selector">
+                    <label class="model-label">模型选择</label>
+                    <!-- 自定义下拉选单 -->
+                    <div class="custom-dropdown" id="modelDropdown">
+                        <div class="dropdown-selected" id="dropdownSelected">
+                            <span>Wawa AI Auto</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="dropdown-options" id="dropdownOptions">
+                            <div class="dropdown-option selected" data-value="wawa-ai-auto">Wawa AI Auto (智能路由)</div>
+                            <div class="dropdown-option" data-value="claude-sonnet-4-5">Claude Sonnet 4.5</div>
+                            <div class="dropdown-option" data-value="claude-haiku-4-5">Claude Haiku 4.5</div>
+                            <div class="dropdown-option" data-value="claude-fable-5">Claude Fable 5</div>
+                            <div class="dropdown-option" data-value="claude-opus-4-8">Claude Opus 4.8</div>
+                            <div class="dropdown-option" data-value="gpt-5.4-mini">GPT-5.4 Mini</div>
+                            <div class="dropdown-option" data-value="gpt-5.5">GPT-5.5</div>
+                            <div class="dropdown-option" data-value="deepseek-v4-flash">DeepSeek V4 Flash</div>
+                            <div class="dropdown-option" data-value="deepseek-v4-pro">DeepSeek V4 Pro</div>
+                            <div class="dropdown-option" data-value="wawaAI-minimax">WawaAI Minimax</div>
+                            <div class="dropdown-option" data-value="glm5">GLM-5</div>
+                            <div class="dropdown-option" data-value="step-3.5-flash">Step 3.5 Flash</div>
+                            <div class="dropdown-option" data-value="gemini-flash">Gemini Flash</div>
+                            <div class="dropdown-option" data-value="agnes-3.0-flash">Agnes 3.0 Flash</div>
+                        </div>
+                    </div>
+                    <!-- 隐藏的原生 select 用于表单提交 -->
+                    <select id="modelSelect" class="glass-select" style="display:none;">
+                        <option value="wawa-ai-auto">Wawa AI Auto</option>
+                    </select>
+                </div>
+
+                <!-- 搜索框 -->
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" name="searchInput" placeholder="搜索会话...">
+                </div>
+
+                <!-- 会话列表 -->
+                <div class="session-list" id="sessionList">
+                    <!-- 会话项目示例 -->
+                    <div class="session-item active" data-id="1" title="嘿！我想设计一个金宝汤罐头风格的海报...">
+                        <div class="session-icon session-icon-purple">💬</div>
+                        <div class="session-info">
+                            <span class="session-title">金宝汤罐头设计</span>
+                            <span class="session-time">今天 10:30</span>
+                        </div>
+                        <button class="session-menu-btn" data-session-id="1">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </button>
+                        <!-- 会话菜单下拉框 -->
+                        <div class="session-dropdown" id="sessionDropdown1">
+                            <div class="session-dropdown-item" data-action="pin">
+                                <i class="fas fa-thumbtack"></i>
+                                <span>置顶</span>
+                            </div>
+                            <div class="session-dropdown-item" data-action="rename">
+                                <i class="fas fa-edit"></i>
+                                <span>更名</span>
+                            </div>
+                            <div class="session-dropdown-item session-dropdown-danger" data-action="delete">
+                                <i class="fas fa-trash"></i>
+                                <span>删除</span>
+                            </div>
+                        </div>
+                        <!-- 会话预览提示 -->
+                        <div class="session-preview">
+                            <div class="session-preview-content">嘿！我想设计一个金宝汤罐头风格的海报...</div>
+                        </div>
+                    </div>
+                    <div class="session-item" data-id="2" title="帮我生成玛丽莲·梦露风格的配色方案...">
+                        <div class="session-icon session-icon-cyan">🎨</div>
+                        <div class="session-info">
+                            <span class="session-title">玛丽莲·梦露配色</span>
+                            <span class="session-time">昨天 15:20</span>
+                        </div>
+                        <button class="session-menu-btn" data-session-id="2">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </button>
+                        <div class="session-dropdown" id="sessionDropdown2">
+                            <div class="session-dropdown-item" data-action="pin">
+                                <i class="fas fa-thumbtack"></i>
+                                <span>置顶</span>
+                            </div>
+                            <div class="session-dropdown-item" data-action="rename">
+                                <i class="fas fa-edit"></i>
+                                <span>更名</span>
+                            </div>
+                            <div class="session-dropdown-item session-dropdown-danger" data-action="delete">
+                                <i class="fas fa-trash"></i>
+                                <span>删除</span>
+                            </div>
+                        </div>
+                        <div class="session-preview">
+                            <div class="session-preview-content">帮我生成玛丽莲·梦露风格的配色方案...</div>
+                        </div>
+                    </div>
+                    <div class="session-item" data-id="3" title="创作草间弥生风格的波点艺术作品...">
+                        <div class="session-icon session-icon-yellow">🖼️</div>
+                        <div class="session-info">
+                            <span class="session-title">波点艺术生成</span>
+                            <span class="session-time">2天前</span>
+                        </div>
+                        <button class="session-menu-btn" data-session-id="3">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </button>
+                        <div class="session-dropdown" id="sessionDropdown3">
+                            <div class="session-dropdown-item" data-action="pin">
+                                <i class="fas fa-thumbtack"></i>
+                                <span>置顶</span>
+                            </div>
+                            <div class="session-dropdown-item" data-action="rename">
+                                <i class="fas fa-edit"></i>
+                                <span>更名</span>
+                            </div>
+                            <div class="session-dropdown-item session-dropdown-danger" data-action="delete">
+                                <i class="fas fa-trash"></i>
+                                <span>删除</span>
+                            </div>
+                        </div>
+                        <div class="session-preview">
+                            <div class="session-preview-content">创作草间弥生风格的波点艺术作品...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 侧边栏底部 -->
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span id="currentUsername">Designer_01</span>
+                    </div>
+                    <div class="footer-actions">
+                        <button id="settingsBtn" class="btn-icon-small" title="设置">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                        <button id="logoutBtn" class="btn-icon-small" title="退出">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 侧边栏收起按钮 -->
+                <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" title="收起侧边栏">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </aside>
+
+            <!-- 移动端侧边栏切换按钮 -->
+            <button class="mobile-sidebar-toggle" id="mobileSidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- 主聊天区域 -->
+            <main class="main-chat">
+                <!-- 聊天头部 -->
+                <header class="chat-header">
+                    <div class="chat-header-left">
+                        <div class="chat-title-group">
+                            <h2 id="currentSessionTitle">THE FACTORY BOT</h2>
+                            <button id="editTitleBtn" class="btn-edit-title" title="编辑标题">
+                                <i class="fas fa-pen"></i>
+                            </button>
+                        </div>
+                        <div class="chat-status">
+                            <span class="status-dot"></span>
+                            在线 • <span id="currentModelDisplay">Wawa AI Auto</span>
+                        </div>
+                    </div>
+                    <div class="chat-header-right">
+                        <button id="voiceCallBtn" class="btn-header-action btn-cyan" title="语音通话">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                        <button id="videoCallBtn" class="btn-header-action btn-yellow" title="视频通话">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button id="moreOptionsBtn" class="btn-header-action" title="更多选项">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- 聊天消息区域 -->
+                <div class="chat-messages" id="chatMessages">
+                    <!-- 欢迎消息 -->
+                    <div class="welcome-message" id="welcomeMessage">
+                        <div class="welcome-avatar">
+                            <img src="https://newcdnjs.wawacm.com/AI/releases/20261108-static-dda54bbfbbd6/assets/images/pop_art_robot_avatar.png?v=e2f2bf165eb6" onerror="this.onerror=null;this.src='assets/images/pop_art_robot_avatar.png'" alt="AI Avatar"
+                                onerror="this.style.display='none'; this.parentElement.innerHTML='🤖';">
+                        </div>
+                        <h3 class="welcome-title">欢迎来到艺术工厂！</h3>
+                        <p class="welcome-subtitle">
+                            嘿！我是你的波普艺术AI助手，融合了全球顶尖大模型！<br>
+                            问我任何问题，我会用最炫的方式帮你解答！💥
+                        </p>
+
+                        <!-- 功能卡片 -->
+                        <div class="feature-grid">
+                            <div class="feature-card feature-pink">
+                                <i class="fas fa-image"></i>
+                                <span>图片分析</span>
+                            </div>
+                            <div class="feature-card feature-cyan">
+                                <i class="fas fa-search"></i>
+                                <span>网络搜索</span>
+                            </div>
+                            <div class="feature-card feature-yellow">
+                                <i class="fas fa-brain"></i>
+                                <span>智能推理</span>
+                            </div>
+                            <div class="feature-card feature-purple">
+                                <i class="fas fa-file-alt"></i>
+                                <span>文档处理</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 预设消息示例 -->
+                    <div class="message ai">
+                        <div class="message-avatar avatar-ai">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 8V4H8"></path>
+                                <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+                                <path d="M2 14h2"></path>
+                                <path d="M20 14h2"></path>
+                                <path d="M15 13v2"></path>
+                                <path d="M9 13v2"></path>
+                            </svg>
+                        </div>
+                        <div class="message-bubble bubble-ai">
+                            嘿！欢迎来到艺术工厂。这里没有无聊的设计。你想创作什么？一个色彩爆炸的丝网印刷？还是一个复古漫画海报？💥
+                        </div>
+                    </div>
+
+                    <div class="message user">
+                        <div class="message-avatar avatar-user">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="message-bubble bubble-user">
+                            我想帮我生成一个关于"汉堡包"的波普艺术灵感！要有很多霓虹色！🍔
+                        </div>
+                    </div>
+
+                    <div class="message ai">
+                        <div class="message-avatar avatar-ai">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 8V4H8"></path>
+                                <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+                                <path d="M2 14h2"></path>
+                                <path d="M20 14h2"></path>
+                                <path d="M15 13v2"></path>
+                                <path d="M9 13v2"></path>
+                            </svg>
+                        </div>
+                        <div class="message-bubble bubble-ai">
+                            这就来！想象一下：<br>
+                            1. 背景是亮紫色的本戴点阵。<br>
+                            2. 汉堡被重复排列成 2x2 的网格。<br>
+                            3. 面包是荧光粉，生菜是电光蓝。<br>
+                            这听起来够不够酷？🎨
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 聊天输入区域 -->
+                <div class="chat-input-container">
+                    <!-- 附件预览 -->
+                    <div class="attachment-preview" id="attachmentPreview" style="display: none;">
+                        <!-- 附件预览将在这里显示 -->
+                    </div>
+
+                    <div class="chat-input">
+                        <!-- 移动端 + 按钮 -->
+                        <button id="inputActionsToggle" class="input-actions-toggle" title="更多操作">
+                            <i class="fas fa-plus"></i>
+                        </button>
+
+                        <div class="input-actions" id="inputActions">
+                            <label class="search-toggle" title="启用联网搜索">
+                                <input type="checkbox" id="searchToggle" name="searchToggle">
+                                <span class="toggle-icon">
+                                    <i class="fas fa-globe"></i>
+                                </span>
+                            </label>
+                            <button id="attachBtn" class="btn-input-action" title="添加附件">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <input type="file" id="fileInput" name="fileInput" multiple
+                                accept="image/*,video/*,.pdf,.doc,.docx,.txt" style="display: none;">
+                        </div>
+
+                        <div class="input-wrapper">
+                            <textarea id="messageInput" name="messageInput" placeholder="输入你的狂想..." rows="1"></textarea>
+                            <button id="sendBtn" class="btn-send" disabled>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalBody">
+                <!-- 模态框内容 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知 -->
+    <div id="notification" class="notification">
+        <div class="notification-content">
+            <span id="notificationIcon"><i class="fas fa-info-circle"></i></span>
+            <span id="notificationText"></span>
+            <button id="notificationClose">&times;</button>
+        </div>
+    </div>
+
+    <!-- 会话详情模态框 -->
+    <div id="sessionDetailModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>会话详情</h2>
+                <button id="closeSessionModal" class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="session-info-detail">
+                    <div class="info-row">
+                        <label>会话ID:</label>
+                        <span id="modalSessionId">-</span>
+                    </div>
+                    <div class="info-row">
+                        <label>用户:</label>
+                        <span id="modalSessionUser">-</span>
+                    </div>
+                    <div class="info-row">
+                        <label>标题:</label>
+                        <span id="modalSessionTitle">-</span>
+                    </div>
+                    <div class="info-row">
+                        <label>消息数:</label>
+                        <span id="modalSessionMessageCount">-</span>
+                    </div>
+                    <div class="info-row">
+                        <label>创建时间:</label>
+                        <span id="modalSessionCreated">-</span>
+                    </div>
+                </div>
+                <div class="messages-container">
+                    <h3>对话内容</h3>
+                    <div id="modalMessagesList" class="messages-list">
+                        <!-- 消息列表 -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="deleteSessionBtn" class="btn-danger">
+                    <i class="fas fa-trash"></i> 删除会话
+                </button>
+                <button id="closeSessionModalBtn" class="btn-secondary">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== 侧边栏控制 (移动端修复) =====
+        (function () {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarCollapseBtn = document.getElementById('sidebarCollapseBtn');
+            const mobileSidebarToggle = document.getElementById('mobileSidebarToggle');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+            if (!sidebar || !sidebarOverlay || !mobileSidebarToggle) {
+                console.error('侧边栏元素未找到');
+                return;
+            }
+
+            // 侧边栏收起/展开 (桌面端)
+            if (sidebarCollapseBtn) {
+                sidebarCollapseBtn.addEventListener('click', function () {
+                    sidebar.classList.toggle('collapsed');
+                    const icon = this.querySelector('i');
+                    if (sidebar.classList.contains('collapsed')) {
+                        icon.classList.replace('fa-chevron-left', 'fa-chevron-right');
+                    } else {
+                        icon.classList.replace('fa-chevron-right', 'fa-chevron-left');
+                    }
+                });
+            }
+
+            // 移动端侧边栏打开
+            function openMobileSidebar() {
+                sidebar.classList.add('mobile-open');
+                sidebarOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            // 移动端侧边栏关闭
+            function closeMobileSidebar() {
+                sidebar.classList.remove('mobile-open');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            // 移动端侧边栏切换按钮
+            mobileSidebarToggle.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (sidebar.classList.contains('mobile-open')) {
+                    closeMobileSidebar();
+                } else {
+                    openMobileSidebar();
+                }
+            });
+
+            // 使用 document 级别点击检测 - 只在移动端有效
+            document.addEventListener('click', function (e) {
+                // 只在移动端且侧边栏打开时处理
+                if (window.innerWidth > 768) return;
+                if (!sidebar.classList.contains('mobile-open')) return;
+
+                // 检查点击是否在侧边栏内部
+                const isInsideSidebar = sidebar.contains(e.target);
+                const isToggleButton = mobileSidebarToggle.contains(e.target);
+
+                // 如果点击在侧边栏外部（且不是切换按钮），则关闭
+                if (!isInsideSidebar && !isToggleButton) {
+                    closeMobileSidebar();
+                }
+            }, true); // 捕获阶段
+        })();
+
+        // 发送按钮状态
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatMessages = document.getElementById('chatMessages');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+
+        messageInput.addEventListener('input', function () {
+            sendBtn.disabled = !this.value.trim();
+
+            // 自动调整高度
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+
+        // 发送消息
+        function sendMessage() {
+            const text = messageInput.value.trim();
+            if (!text) return;
+
+            // 隐藏欢迎消息
+            if (welcomeMessage) welcomeMessage.style.display = 'none';
+
+            // 添加用户消息
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.innerHTML = `
+                <div class="message-avatar avatar-user">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="message-bubble bubble-user">${escapeHtml(text)}</div>
+            `;
+            chatMessages.appendChild(userMsg);
+            messageInput.value = '';
+            messageInput.style.height = 'auto';
+            sendBtn.disabled = true;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // 模拟AI回复
+            setTimeout(() => {
+                const responses = [
+                    "这主意太棒了！非常有波普精神！💥",
+                    "正在为你的创意添加一点安迪·沃霍尔的色彩...🎨",
+                    "这就是所谓的商业艺术！太酷了！✨",
+                    "收到！正在生成重复的视觉图案...",
+                    "让我用霓虹色彩来诠释你的想法！🌈"
+                ];
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'message ai';
+                aiMsg.innerHTML = `
+                    <div class="message-avatar avatar-ai">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
+                    </div>
+                    <div class="message-bubble bubble-ai">${randomResponse}</div>
+                `;
+                chatMessages.appendChild(aiMsg);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 800);
+        }
+
+        // 转义HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 发送按钮点击
+        sendBtn.addEventListener('click', sendMessage);
+
+        // 回车发送
+        messageInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // 附件按钮
+        document.getElementById('attachBtn').addEventListener('click', function () {
+            document.getElementById('fileInput').click();
+        });
+
+        // 移动端 + 按钮切换操作按钮显示
+        (function () {
+            const inputActionsToggle = document.getElementById('inputActionsToggle');
+            const inputActions = document.getElementById('inputActions');
+
+            if (!inputActionsToggle || !inputActions) return;
+
+            inputActionsToggle.addEventListener('click', function () {
+                this.classList.toggle('active');
+                inputActions.classList.toggle('mobile-open');
+            });
+
+            // 点击其他地方关闭
+            document.addEventListener('click', function (e) {
+                if (window.innerWidth > 768) return;
+                if (!inputActionsToggle.contains(e.target) && !inputActions.contains(e.target)) {
+                    inputActionsToggle.classList.remove('active');
+                    inputActions.classList.remove('mobile-open');
+                }
+            });
+        })();
+
+        // 会话菜单下拉功能
+        (function () {
+            const sessionMenuBtns = document.querySelectorAll('.session-menu-btn');
+
+            sessionMenuBtns.forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const sessionId = this.dataset.sessionId;
+                    const dropdown = document.getElementById('sessionDropdown' + sessionId);
+                    const sessionItem = this.closest('.session-item');
+
+                    // 关闭其他所有下拉并移除其父级的dropdown-open类
+                    document.querySelectorAll('.session-dropdown.open').forEach(d => {
+                        if (d !== dropdown) {
+                            d.classList.remove('open');
+                            d.closest('.session-item').classList.remove('dropdown-open');
+                        }
+                    });
+
+                    // 切换当前下拉和层级
+                    const isOpen = dropdown.classList.toggle('open');
+                    if (isOpen) {
+                        sessionItem.classList.add('dropdown-open');
+                    } else {
+                        sessionItem.classList.remove('dropdown-open');
+                    }
+                });
+            });
+
+            // 点击外部关闭下拉
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('.session-menu-btn') && !e.target.closest('.session-dropdown')) {
+                    document.querySelectorAll('.session-dropdown.open').forEach(d => {
+                        d.classList.remove('open');
+                        d.closest('.session-item').classList.remove('dropdown-open');
+                    });
+                }
+            });
+
+            // 下拉菜单项点击
+            document.querySelectorAll('.session-dropdown-item').forEach(item => {
+                item.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const action = this.dataset.action;
+                    const sessionItem = this.closest('.session-item');
+                    const sessionId = sessionItem.dataset.id;
+                    const sessionTitle = sessionItem.querySelector('.session-title').textContent;
+
+                    switch (action) {
+                        case 'pin':
+                            alert('置顶会话: ' + sessionTitle);
+                            break;
+                        case 'rename':
+                            const newName = prompt('输入新名称:', sessionTitle);
+                            if (newName) {
+                                sessionItem.querySelector('.session-title').textContent = newName;
+                            }
+                            break;
+                        case 'delete':
+                            if (confirm('确定删除会话 "' + sessionTitle + '"?')) {
+                                sessionItem.remove();
+                            }
+                            break;
+                    }
+
+                    // 关闭下拉
+                    this.closest('.session-dropdown').classList.remove('open');
+                });
+            });
+        })();
+
+        // 动态粒子背景
+        function createParticles() {
+            const container = document.getElementById('particlesBg');
+            if (!container) return;
+
+            const colors = ['#FF6B9D', '#FECA57', '#48DBFB', '#FF9FF3', '#00FF88'];
+
+            for (let i = 0; i < 12; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 16 + 6) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // 会话项目点击
+        document.querySelectorAll('.session-item').forEach(item => {
+            item.addEventListener('click', function (e) {
+                e.stopPropagation(); // 阻止冒泡到侧边栏
+                if (!e.target.closest('.session-menu-btn')) {
+                    document.querySelectorAll('.session-item').forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // ===== 自定义下拉选单 =====
+        const dropdownSelected = document.getElementById('dropdownSelected');
+        const dropdownOptions = document.getElementById('dropdownOptions');
+        const modelSelect = document.getElementById('modelSelect');
+        const currentModelDisplay = document.getElementById('currentModelDisplay');
+
+        // 点击打开/关闭下拉
+        dropdownSelected.addEventListener('click', function (e) {
+            e.stopPropagation();
+            this.classList.toggle('open');
+            dropdownOptions.classList.toggle('open');
+        });
+
+        // 选择选项
+        dropdownOptions.querySelectorAll('.dropdown-option').forEach(option => {
+            option.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const value = this.dataset.value;
+                const text = this.textContent.split(' (')[0];
+
+                // 更新显示
+                dropdownSelected.querySelector('span').textContent = text;
+                currentModelDisplay.textContent = text;
+
+                // 更新选中状态
+                dropdownOptions.querySelectorAll('.dropdown-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+
+                // 更新隐藏的 select
+                modelSelect.value = value;
+
+                // 关闭下拉
+                dropdownSelected.classList.remove('open');
+                dropdownOptions.classList.remove('open');
+            });
+        });
+
+        // 点击外部关闭下拉（但不关闭侧边栏）
+        document.addEventListener('click', function (e) {
+            // 只关闭下拉选单，不影响侧边栏
+            if (!e.target.closest('.custom-dropdown')) {
+                dropdownSelected.classList.remove('open');
+                dropdownOptions.classList.remove('open');
+            }
+        });
+
+        // ===== 标题编辑功能 =====
+        const titleElement = document.getElementById('currentSessionTitle');
+        const editTitleBtn = document.getElementById('editTitleBtn');
+        let isEditingTitle = false;
+
+        function startEditTitle() {
+            if (isEditingTitle) return;
+            isEditingTitle = true;
+
+            const currentTitle = titleElement.textContent;
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'title-edit-input';
+            input.value = currentTitle;
+
+            titleElement.style.display = 'none';
+            titleElement.parentNode.insertBefore(input, titleElement);
+            input.focus();
+            input.select();
+
+            function saveTitle() {
+                const newTitle = input.value.trim() || currentTitle;
+                titleElement.textContent = newTitle;
+                titleElement.style.display = '';
+                input.remove();
+                isEditingTitle = false;
+            }
+
+            input.addEventListener('blur', saveTitle);
+            input.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    saveTitle();
+                }
+            });
+            input.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    titleElement.style.display = '';
+                    input.remove();
+                    isEditingTitle = false;
+                }
+            });
+        }
+
+        editTitleBtn.addEventListener('click', startEditTitle);
+        titleElement.addEventListener('dblclick', startEditTitle);
+
+        // 退出按钮
+        document.getElementById('logoutBtn').addEventListener('click', function () {
+            window.location.href = 'login.html';
+        });
+
+        // ===== 延迟加载 KaTeX 和 heic2any =====
+        (function lazyLoadLibraries() {
+            const useChinaCDN = window.IS_CHINA_CDN;
+
+            // KaTeX CSS
+            const katexCSS = document.createElement('link');
+            katexCSS.rel = 'stylesheet';
+            katexCSS.href = useChinaCDN
+                ? 'https://cdn.staticfile.net/KaTeX/0.16.8/katex.min.css'
+                : 'https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css';
+            document.head.appendChild(katexCSS);
+
+            // 延迟加载 JS
+            setTimeout(function () {
+                // KaTeX JS
+                const katexJS = document.createElement('script');
+                katexJS.src = useChinaCDN
+                    ? 'https://cdn.staticfile.net/KaTeX/0.16.8/katex.min.js'
+                    : 'https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js';
+                katexJS.onload = function () {
+                    // 加载 auto-render
+                    const autoRenderJS = document.createElement('script');
+                    autoRenderJS.src = useChinaCDN
+                        ? 'https://cdn.staticfile.net/KaTeX/0.16.8/contrib/auto-render.min.js'
+                        : 'https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js';
+                    document.head.appendChild(autoRenderJS);
+                };
+                document.head.appendChild(katexJS);
+
+                // heic2any
+                const heicJS = document.createElement('script');
+                heicJS.src = useChinaCDN
+                    ? 'https://cdn.staticfile.net/heic2any/0.0.4/heic2any.min.js'
+                    : 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+                document.head.appendChild(heicJS);
+            }, 1000); // 1秒后加载
+        })();
+    </script>
+
+    <!-- 加载原有JS文件 -->
+    <script src="https://newcdnjs.wawacm.com/AI/assets/js/access-control.js?V=20.0"></script>
+    <script src="https://newcdnjs.wawacm.com/AI/assets/js/anonymous-storage.js?V=20.0"></script>
+    <script src="https://newcdnjs.wawacm.com/AI/assets/js/app.js?v40.0"></script>
+</body>
+
+</html>
