@@ -1,0 +1,1 @@
+import{cE as r,bQ as a,z as e,Y as o,j as s}from"./index-BhmdPG3G.js";const t={prefix:Math.floor(1e4*Math.random()),current:0},n=Symbol("elIdInjection"),c=()=>o()?e(n,t):t,i=e=>{const o=c(),t=r();return a(()=>s(e)||`${t.value}-id-${o.prefix}-${o.current++}`)};export{c as a,i as u};
