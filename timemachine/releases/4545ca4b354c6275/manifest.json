@@ -1,0 +1,29 @@
+{
+  "repository": "wawacm/newseccdn",
+  "baseUrl": "https://newcdnjs.wawacm.com/timemachine",
+  "release": "4545ca4b354c6275",
+  "releaseUrl": "https://newcdnjs.wawacm.com/timemachine/releases/4545ca4b354c6275/",
+  "compression": "binary assets unchanged",
+  "files": [
+    {
+      "path": "mark.svg",
+      "bytes": 294,
+      "sha256": "32e75866239ab219c36ea60832c74c4ef0b743c1e5e1913f9bfd1ea0d5d1ff8d"
+    },
+    {
+      "path": "app.css",
+      "bytes": 31449,
+      "sha256": "16e4edecca79e368e2dfd88988f21c95610329356f09fbdbb602279481c0ccce"
+    },
+    {
+      "path": "app.js",
+      "bytes": 156274,
+      "sha256": "18315aa30470b4a9d76a42d72f6654c09fee3611cf4f7de5645d493cd73ee59e"
+    },
+    {
+      "path": "rc.js",
+      "bytes": 7838,
+      "sha256": "d6b1bf27a9681f97fe85d7d0311c100097a0e86a127b35d294822a0e2d665faf"
+    }
+  ]
+}
